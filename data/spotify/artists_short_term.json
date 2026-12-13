@@ -1,0 +1,2223 @@
+{
+  "metadata": {
+    "time_range": "short_term",
+    "total_items": 63,
+    "fetched_count": 63,
+    "timestamp": "2026-12-12T17:51:22.196317"
+  },
+  "artists": [
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/0RZcdrGmIYmlMQ6gszkiuJ"
+      },
+      "followers": {
+        "href": null,
+        "total": 5207
+      },
+      "genres": [],
+      "href": "https://api.spotify.com/v1/artists/0RZcdrGmIYmlMQ6gszkiuJ",
+      "id": "0RZcdrGmIYmlMQ6gszkiuJ",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb632a948eee80948237c42586",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174632a948eee80948237c42586",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178632a948eee80948237c42586",
+          "width": 160
+        }
+      ],
+      "name": "Laturb",
+      "popularity": 21,
+      "type": "artist",
+      "uri": "spotify:artist:0RZcdrGmIYmlMQ6gszkiuJ"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/1QYA7hFYKc0EuhE2MGpjH7"
+      },
+      "followers": {
+        "href": null,
+        "total": 92149
+      },
+      "genres": [
+        "electroclash",
+        "cold wave"
+      ],
+      "href": "https://api.spotify.com/v1/artists/1QYA7hFYKc0EuhE2MGpjH7",
+      "id": "1QYA7hFYKc0EuhE2MGpjH7",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb6f3c2bcee7c0174a706756ba",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab676161000051746f3c2bcee7c0174a706756ba",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f1786f3c2bcee7c0174a706756ba",
+          "width": 160
+        }
+      ],
+      "name": "KOMPROMAT",
+      "popularity": 42,
+      "type": "artist",
+      "uri": "spotify:artist:1QYA7hFYKc0EuhE2MGpjH7"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/0bbT1RPxTbUSHOVJN5jaRx"
+      },
+      "followers": {
+        "href": null,
+        "total": 431
+      },
+      "genres": [],
+      "href": "https://api.spotify.com/v1/artists/0bbT1RPxTbUSHOVJN5jaRx",
+      "id": "0bbT1RPxTbUSHOVJN5jaRx",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb4e29ee26547ed791591b9659",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab676161000051744e29ee26547ed791591b9659",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f1784e29ee26547ed791591b9659",
+          "width": 160
+        }
+      ],
+      "name": "Jahan",
+      "popularity": 7,
+      "type": "artist",
+      "uri": "spotify:artist:0bbT1RPxTbUSHOVJN5jaRx"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/40Ojab0UtVQFjA76qXr8Ot"
+      },
+      "followers": {
+        "href": null,
+        "total": 448444
+      },
+      "genres": [
+        "idm",
+        "glitch"
+      ],
+      "href": "https://api.spotify.com/v1/artists/40Ojab0UtVQFjA76qXr8Ot",
+      "id": "40Ojab0UtVQFjA76qXr8Ot",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb346724d82213cd3096cef469",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174346724d82213cd3096cef469",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178346724d82213cd3096cef469",
+          "width": 160
+        }
+      ],
+      "name": "Apparat",
+      "popularity": 50,
+      "type": "artist",
+      "uri": "spotify:artist:40Ojab0UtVQFjA76qXr8Ot"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/1Q776wzj2mrtXrNu3iH6nk"
+      },
+      "followers": {
+        "href": null,
+        "total": 342674
+      },
+      "genres": [
+        "trip hop"
+      ],
+      "href": "https://api.spotify.com/v1/artists/1Q776wzj2mrtXrNu3iH6nk",
+      "id": "1Q776wzj2mrtXrNu3iH6nk",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5ebb1452e25406138c0b72ac9d1",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174b1452e25406138c0b72ac9d1",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178b1452e25406138c0b72ac9d1",
+          "width": 160
+        }
+      ],
+      "name": "Archive",
+      "popularity": 52,
+      "type": "artist",
+      "uri": "spotify:artist:1Q776wzj2mrtXrNu3iH6nk"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/37uLId6Z5ZXCx19vuruvv5"
+      },
+      "followers": {
+        "href": null,
+        "total": 739508
+      },
+      "genres": [
+        "alternative dance",
+        "new rave",
+        "indie dance"
+      ],
+      "href": "https://api.spotify.com/v1/artists/37uLId6Z5ZXCx19vuruvv5",
+      "id": "37uLId6Z5ZXCx19vuruvv5",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb4ae0995daed2681783bdb31d",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab676161000051744ae0995daed2681783bdb31d",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f1784ae0995daed2681783bdb31d",
+          "width": 160
+        }
+      ],
+      "name": "Hot Chip",
+      "popularity": 56,
+      "type": "artist",
+      "uri": "spotify:artist:37uLId6Z5ZXCx19vuruvv5"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/2G7QgTep5IsJHGHm1hXygD"
+      },
+      "followers": {
+        "href": null,
+        "total": 257438
+      },
+      "genres": [
+        "french indie pop",
+        "french house"
+      ],
+      "href": "https://api.spotify.com/v1/artists/2G7QgTep5IsJHGHm1hXygD",
+      "id": "2G7QgTep5IsJHGHm1hXygD",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb24d76841c6c37911b972eac7",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab6761610000517424d76841c6c37911b972eac7",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f17824d76841c6c37911b972eac7",
+          "width": 160
+        }
+      ],
+      "name": "Kid Francescoli",
+      "popularity": 60,
+      "type": "artist",
+      "uri": "spotify:artist:2G7QgTep5IsJHGHm1hXygD"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/5VTWoYYizcOY3uIKnxeCGI"
+      },
+      "followers": {
+        "href": null,
+        "total": 663578
+      },
+      "genres": [
+        "french indie pop",
+        "french pop",
+        "french house"
+      ],
+      "href": "https://api.spotify.com/v1/artists/5VTWoYYizcOY3uIKnxeCGI",
+      "id": "5VTWoYYizcOY3uIKnxeCGI",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5ebc4136c1541aaaaccbd9d6692",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174c4136c1541aaaaccbd9d6692",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178c4136c1541aaaaccbd9d6692",
+          "width": 160
+        }
+      ],
+      "name": "La Femme",
+      "popularity": 59,
+      "type": "artist",
+      "uri": "spotify:artist:5VTWoYYizcOY3uIKnxeCGI"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/3uUcdriXzvaQapjo3a4DZR"
+      },
+      "followers": {
+        "href": null,
+        "total": 81407
+      },
+      "genres": [
+        "score"
+      ],
+      "href": "https://api.spotify.com/v1/artists/3uUcdriXzvaQapjo3a4DZR",
+      "id": "3uUcdriXzvaQapjo3a4DZR",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5ebbe246682bef37c0895a0e5de",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174be246682bef37c0895a0e5de",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178be246682bef37c0895a0e5de",
+          "width": 160
+        }
+      ],
+      "name": "Cristobal Tapia De Veer",
+      "popularity": 48,
+      "type": "artist",
+      "uri": "spotify:artist:3uUcdriXzvaQapjo3a4DZR"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/4pUwtnbS6FdBniLp410AOu"
+      },
+      "followers": {
+        "href": null,
+        "total": 38086
+      },
+      "genres": [
+        "stutter house"
+      ],
+      "href": "https://api.spotify.com/v1/artists/4pUwtnbS6FdBniLp410AOu",
+      "id": "4pUwtnbS6FdBniLp410AOu",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb03b4758d71020f0645db00f6",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab6761610000517403b4758d71020f0645db00f6",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f17803b4758d71020f0645db00f6",
+          "width": 160
+        }
+      ],
+      "name": "Godford",
+      "popularity": 37,
+      "type": "artist",
+      "uri": "spotify:artist:4pUwtnbS6FdBniLp410AOu"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/238y1dKPtMeFEpX3Y6H1Vr"
+      },
+      "followers": {
+        "href": null,
+        "total": 270338
+      },
+      "genres": [
+        "downtempo"
+      ],
+      "href": "https://api.spotify.com/v1/artists/238y1dKPtMeFEpX3Y6H1Vr",
+      "id": "238y1dKPtMeFEpX3Y6H1Vr",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb5d29ef2a3bb075d68947aa74",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab676161000051745d29ef2a3bb075d68947aa74",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f1785d29ef2a3bb075d68947aa74",
+          "width": 160
+        }
+      ],
+      "name": "Parra for Cuva",
+      "popularity": 62,
+      "type": "artist",
+      "uri": "spotify:artist:238y1dKPtMeFEpX3Y6H1Vr"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/2Tz1DTzVJ5Gyh8ZwVr6ekU"
+      },
+      "followers": {
+        "href": null,
+        "total": 522937
+      },
+      "genres": [],
+      "href": "https://api.spotify.com/v1/artists/2Tz1DTzVJ5Gyh8ZwVr6ekU",
+      "id": "2Tz1DTzVJ5Gyh8ZwVr6ekU",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb09ba7def3d7c5c14349fb905",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab6761610000517409ba7def3d7c5c14349fb905",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f17809ba7def3d7c5c14349fb905",
+          "width": 160
+        }
+      ],
+      "name": "STRFKR",
+      "popularity": 59,
+      "type": "artist",
+      "uri": "spotify:artist:2Tz1DTzVJ5Gyh8ZwVr6ekU"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/4aEnNH9PuU1HF3TsZTru54"
+      },
+      "followers": {
+        "href": null,
+        "total": 758336
+      },
+      "genres": [
+        "idm"
+      ],
+      "href": "https://api.spotify.com/v1/artists/4aEnNH9PuU1HF3TsZTru54",
+      "id": "4aEnNH9PuU1HF3TsZTru54",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5ebd25c967e7df50abe5581d4f5",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174d25c967e7df50abe5581d4f5",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178d25c967e7df50abe5581d4f5",
+          "width": 160
+        }
+      ],
+      "name": "Caribou",
+      "popularity": 55,
+      "type": "artist",
+      "uri": "spotify:artist:4aEnNH9PuU1HF3TsZTru54"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/4vAQ4M7vgItwBtmBTgRu48"
+      },
+      "followers": {
+        "href": null,
+        "total": 89869
+      },
+      "genres": [
+        "lo-fi indie"
+      ],
+      "href": "https://api.spotify.com/v1/artists/4vAQ4M7vgItwBtmBTgRu48",
+      "id": "4vAQ4M7vgItwBtmBTgRu48",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb8b2fbb0bbfa21e6b96bb5fdd",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab676161000051748b2fbb0bbfa21e6b96bb5fdd",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f1788b2fbb0bbfa21e6b96bb5fdd",
+          "width": 160
+        }
+      ],
+      "name": "Porridge Radio",
+      "popularity": 34,
+      "type": "artist",
+      "uri": "spotify:artist:4vAQ4M7vgItwBtmBTgRu48"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/5JWBow4ywgKNQ5HBxY8hcz"
+      },
+      "followers": {
+        "href": null,
+        "total": 201464
+      },
+      "genres": [
+        "synthpop"
+      ],
+      "href": "https://api.spotify.com/v1/artists/5JWBow4ywgKNQ5HBxY8hcz",
+      "id": "5JWBow4ywgKNQ5HBxY8hcz",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5ebcecbd3f1f342f4f74e5d26b9",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174cecbd3f1f342f4f74e5d26b9",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178cecbd3f1f342f4f74e5d26b9",
+          "width": 160
+        }
+      ],
+      "name": "Nation of Language",
+      "popularity": 57,
+      "type": "artist",
+      "uri": "spotify:artist:5JWBow4ywgKNQ5HBxY8hcz"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/5mZC7ndY6oGMxJentRwsuV"
+      },
+      "followers": {
+        "href": null,
+        "total": 277940
+      },
+      "genres": [
+        "experimental hip hop"
+      ],
+      "href": "https://api.spotify.com/v1/artists/5mZC7ndY6oGMxJentRwsuV",
+      "id": "5mZC7ndY6oGMxJentRwsuV",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5ebbea3573b4a8ee78897d8f0a9",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174bea3573b4a8ee78897d8f0a9",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178bea3573b4a8ee78897d8f0a9",
+          "width": 160
+        }
+      ],
+      "name": "Young Fathers",
+      "popularity": 48,
+      "type": "artist",
+      "uri": "spotify:artist:5mZC7ndY6oGMxJentRwsuV"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/70UGOLDHUYjxRnTYNOy1cr"
+      },
+      "followers": {
+        "href": null,
+        "total": 16974
+      },
+      "genres": [
+        "french indie pop"
+      ],
+      "href": "https://api.spotify.com/v1/artists/70UGOLDHUYjxRnTYNOy1cr",
+      "id": "70UGOLDHUYjxRnTYNOy1cr",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb9a88689ca454aeb8e87d1567",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab676161000051749a88689ca454aeb8e87d1567",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f1789a88689ca454aeb8e87d1567",
+          "width": 160
+        }
+      ],
+      "name": "Nasser",
+      "popularity": 38,
+      "type": "artist",
+      "uri": "spotify:artist:70UGOLDHUYjxRnTYNOy1cr"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/7LvvNoUPwTZpgXDWBRrfHg"
+      },
+      "followers": {
+        "href": null,
+        "total": 185296
+      },
+      "genres": [
+        "indie soul"
+      ],
+      "href": "https://api.spotify.com/v1/artists/7LvvNoUPwTZpgXDWBRrfHg",
+      "id": "7LvvNoUPwTZpgXDWBRrfHg",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb6ba60b3d40808e94a6ea7532",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab676161000051746ba60b3d40808e94a6ea7532",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f1786ba60b3d40808e94a6ea7532",
+          "width": 160
+        }
+      ],
+      "name": "DRAMA",
+      "popularity": 58,
+      "type": "artist",
+      "uri": "spotify:artist:7LvvNoUPwTZpgXDWBRrfHg"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/7vTMiWoEUt3NEcGUtghAMi"
+      },
+      "followers": {
+        "href": null,
+        "total": 14867
+      },
+      "genres": [
+        "german indie",
+        "german indie pop",
+        "german pop"
+      ],
+      "href": "https://api.spotify.com/v1/artists/7vTMiWoEUt3NEcGUtghAMi",
+      "id": "7vTMiWoEUt3NEcGUtghAMi",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5ebbba49c938bd714e0c3be7008",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174bba49c938bd714e0c3be7008",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178bba49c938bd714e0c3be7008",
+          "width": 160
+        }
+      ],
+      "name": "SIND",
+      "popularity": 36,
+      "type": "artist",
+      "uri": "spotify:artist:7vTMiWoEUt3NEcGUtghAMi"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/0ic9BGUoRMQidNxGoet7Ln"
+      },
+      "followers": {
+        "href": null,
+        "total": 14321
+      },
+      "genres": [
+        "german indie",
+        "german indie pop",
+        "german pop"
+      ],
+      "href": "https://api.spotify.com/v1/artists/0ic9BGUoRMQidNxGoet7Ln",
+      "id": "0ic9BGUoRMQidNxGoet7Ln",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5ebe9506c806b2218846851acb0",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174e9506c806b2218846851acb0",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178e9506c806b2218846851acb0",
+          "width": 160
+        }
+      ],
+      "name": "Carla Ahad",
+      "popularity": 47,
+      "type": "artist",
+      "uri": "spotify:artist:0ic9BGUoRMQidNxGoet7Ln"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/0lqPfG8vAR30UX3cWDbCEn"
+      },
+      "followers": {
+        "href": null,
+        "total": 19446
+      },
+      "genres": [
+        "german indie"
+      ],
+      "href": "https://api.spotify.com/v1/artists/0lqPfG8vAR30UX3cWDbCEn",
+      "id": "0lqPfG8vAR30UX3cWDbCEn",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb7628187b63571f1c1e957b4e",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab676161000051747628187b63571f1c1e957b4e",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f1787628187b63571f1c1e957b4e",
+          "width": 160
+        }
+      ],
+      "name": "Friedberg",
+      "popularity": 35,
+      "type": "artist",
+      "uri": "spotify:artist:0lqPfG8vAR30UX3cWDbCEn"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/1FTFy5sAOlZpN6GY6s9VLh"
+      },
+      "followers": {
+        "href": null,
+        "total": 37500
+      },
+      "genres": [
+        "french indie pop"
+      ],
+      "href": "https://api.spotify.com/v1/artists/1FTFy5sAOlZpN6GY6s9VLh",
+      "id": "1FTFy5sAOlZpN6GY6s9VLh",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eba0853cfb91a2c307111677b9",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174a0853cfb91a2c307111677b9",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178a0853cfb91a2c307111677b9",
+          "width": 160
+        }
+      ],
+      "name": "Fellini Félin",
+      "popularity": 44,
+      "type": "artist",
+      "uri": "spotify:artist:1FTFy5sAOlZpN6GY6s9VLh"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/1l9d7B8W0IHy3LqWsxP2SH"
+      },
+      "followers": {
+        "href": null,
+        "total": 1191491
+      },
+      "genres": [],
+      "href": "https://api.spotify.com/v1/artists/1l9d7B8W0IHy3LqWsxP2SH",
+      "id": "1l9d7B8W0IHy3LqWsxP2SH",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb0fcb5946f9fea8be6ae5e858",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab676161000051740fcb5946f9fea8be6ae5e858",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f1780fcb5946f9fea8be6ae5e858",
+          "width": 160
+        }
+      ],
+      "name": "Phantogram",
+      "popularity": 73,
+      "type": "artist",
+      "uri": "spotify:artist:1l9d7B8W0IHy3LqWsxP2SH"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/1o43SzzuLoyOxqThmp7s0g"
+      },
+      "followers": {
+        "href": null,
+        "total": 174069
+      },
+      "genres": [
+        "art pop"
+      ],
+      "href": "https://api.spotify.com/v1/artists/1o43SzzuLoyOxqThmp7s0g",
+      "id": "1o43SzzuLoyOxqThmp7s0g",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb6d0706bf52861e3c12628f48",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab676161000051746d0706bf52861e3c12628f48",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f1786d0706bf52861e3c12628f48",
+          "width": 160
+        }
+      ],
+      "name": "Austra",
+      "popularity": 41,
+      "type": "artist",
+      "uri": "spotify:artist:1o43SzzuLoyOxqThmp7s0g"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/54QMjE4toDfiCryzYWCpXX"
+      },
+      "followers": {
+        "href": null,
+        "total": 1157032
+      },
+      "genres": [
+        "new rave",
+        "alternative dance"
+      ],
+      "href": "https://api.spotify.com/v1/artists/54QMjE4toDfiCryzYWCpXX",
+      "id": "54QMjE4toDfiCryzYWCpXX",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5ebceff4142bf102931cd3cd61d",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174ceff4142bf102931cd3cd61d",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178ceff4142bf102931cd3cd61d",
+          "width": 160
+        }
+      ],
+      "name": "Metronomy",
+      "popularity": 63,
+      "type": "artist",
+      "uri": "spotify:artist:54QMjE4toDfiCryzYWCpXX"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/5O2FUMAWxdTikjoCBAXrNI"
+      },
+      "followers": {
+        "href": null,
+        "total": 72479
+      },
+      "genres": [
+        "french pop",
+        "french house",
+        "chanson"
+      ],
+      "href": "https://api.spotify.com/v1/artists/5O2FUMAWxdTikjoCBAXrNI",
+      "id": "5O2FUMAWxdTikjoCBAXrNI",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5ebd4c26d40c4903db571500f95",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174d4c26d40c4903db571500f95",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178d4c26d40c4903db571500f95",
+          "width": 160
+        }
+      ],
+      "name": "Mademoiselle K",
+      "popularity": 40,
+      "type": "artist",
+      "uri": "spotify:artist:5O2FUMAWxdTikjoCBAXrNI"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/7A0awCXkE1FtSU8B0qwOJQ"
+      },
+      "followers": {
+        "href": null,
+        "total": 1008257
+      },
+      "genres": [],
+      "href": "https://api.spotify.com/v1/artists/7A0awCXkE1FtSU8B0qwOJQ",
+      "id": "7A0awCXkE1FtSU8B0qwOJQ",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb5b2ba819fa89b17d6ae81567",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab676161000051745b2ba819fa89b17d6ae81567",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f1785b2ba819fa89b17d6ae81567",
+          "width": 160
+        }
+      ],
+      "name": "Jamie xx",
+      "popularity": 61,
+      "type": "artist",
+      "uri": "spotify:artist:7A0awCXkE1FtSU8B0qwOJQ"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/0eLbmh14uMx3VB0MPM1r4L"
+      },
+      "followers": {
+        "href": null,
+        "total": 46331
+      },
+      "genres": [
+        "post-punk",
+        "jangle pop",
+        "new wave"
+      ],
+      "href": "https://api.spotify.com/v1/artists/0eLbmh14uMx3VB0MPM1r4L",
+      "id": "0eLbmh14uMx3VB0MPM1r4L",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb7fb4a0827e553cabae93945c",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab676161000051747fb4a0827e553cabae93945c",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f1787fb4a0827e553cabae93945c",
+          "width": 160
+        }
+      ],
+      "name": "Pylon",
+      "popularity": 34,
+      "type": "artist",
+      "uri": "spotify:artist:0eLbmh14uMx3VB0MPM1r4L"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/1WvvwcQx0tj6NdDhZZ2zZz"
+      },
+      "followers": {
+        "href": null,
+        "total": 709394
+      },
+      "genres": [],
+      "href": "https://api.spotify.com/v1/artists/1WvvwcQx0tj6NdDhZZ2zZz",
+      "id": "1WvvwcQx0tj6NdDhZZ2zZz",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb9a637adfe50790fb409c31c4",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab676161000051749a637adfe50790fb409c31c4",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f1789a637adfe50790fb409c31c4",
+          "width": 160
+        }
+      ],
+      "name": "Future Islands",
+      "popularity": 61,
+      "type": "artist",
+      "uri": "spotify:artist:1WvvwcQx0tj6NdDhZZ2zZz"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/1jwOuEBcOKq0BeudSarbEM"
+      },
+      "followers": {
+        "href": null,
+        "total": 81526
+      },
+      "genres": [],
+      "href": "https://api.spotify.com/v1/artists/1jwOuEBcOKq0BeudSarbEM",
+      "id": "1jwOuEBcOKq0BeudSarbEM",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb53022d9a3df671aa4fdf8afb",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab6761610000517453022d9a3df671aa4fdf8afb",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f17853022d9a3df671aa4fdf8afb",
+          "width": 160
+        }
+      ],
+      "name": "Amen Dunes",
+      "popularity": 36,
+      "type": "artist",
+      "uri": "spotify:artist:1jwOuEBcOKq0BeudSarbEM"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/2wJ4vsxWd7df7dRU4KcoDe"
+      },
+      "followers": {
+        "href": null,
+        "total": 624590
+      },
+      "genres": [],
+      "href": "https://api.spotify.com/v1/artists/2wJ4vsxWd7df7dRU4KcoDe",
+      "id": "2wJ4vsxWd7df7dRU4KcoDe",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb44bf77f28461ee5d6e10cabe",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab6761610000517444bf77f28461ee5d6e10cabe",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f17844bf77f28461ee5d6e10cabe",
+          "width": 160
+        }
+      ],
+      "name": "Sharon Van Etten",
+      "popularity": 56,
+      "type": "artist",
+      "uri": "spotify:artist:2wJ4vsxWd7df7dRU4KcoDe"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/3x8FbPjh2Qz55XMdE2Yalj"
+      },
+      "followers": {
+        "href": null,
+        "total": 333612
+      },
+      "genres": [],
+      "href": "https://api.spotify.com/v1/artists/3x8FbPjh2Qz55XMdE2Yalj",
+      "id": "3x8FbPjh2Qz55XMdE2Yalj",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5ebf87cf4ad125bd44b5176fe01",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174f87cf4ad125bd44b5176fe01",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178f87cf4ad125bd44b5176fe01",
+          "width": 160
+        }
+      ],
+      "name": "Nick Mulvey",
+      "popularity": 58,
+      "type": "artist",
+      "uri": "spotify:artist:3x8FbPjh2Qz55XMdE2Yalj"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/40iUcsx6LWJ0DEPryPmU30"
+      },
+      "followers": {
+        "href": null,
+        "total": 54027
+      },
+      "genres": [
+        "egg punk",
+        "post-punk"
+      ],
+      "href": "https://api.spotify.com/v1/artists/40iUcsx6LWJ0DEPryPmU30",
+      "id": "40iUcsx6LWJ0DEPryPmU30",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5ebc68e7ac4b92016719f6c2d47",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174c68e7ac4b92016719f6c2d47",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178c68e7ac4b92016719f6c2d47",
+          "width": 160
+        }
+      ],
+      "name": "Sneaks",
+      "popularity": 38,
+      "type": "artist",
+      "uri": "spotify:artist:40iUcsx6LWJ0DEPryPmU30"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/430ft5iRke01tvX74xVM8Z"
+      },
+      "followers": {
+        "href": null,
+        "total": 17272
+      },
+      "genres": [],
+      "href": "https://api.spotify.com/v1/artists/430ft5iRke01tvX74xVM8Z",
+      "id": "430ft5iRke01tvX74xVM8Z",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb14973603c4074f9789d0a99e",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab6761610000517414973603c4074f9789d0a99e",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f17814973603c4074f9789d0a99e",
+          "width": 160
+        }
+      ],
+      "name": "Billylildove",
+      "popularity": 43,
+      "type": "artist",
+      "uri": "spotify:artist:430ft5iRke01tvX74xVM8Z"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/49uauFOxmzTD83IUpZPdLz"
+      },
+      "followers": {
+        "href": null,
+        "total": 29242
+      },
+      "genres": [
+        "neue deutsche welle",
+        "german indie",
+        "german indie pop"
+      ],
+      "href": "https://api.spotify.com/v1/artists/49uauFOxmzTD83IUpZPdLz",
+      "id": "49uauFOxmzTD83IUpZPdLz",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb50aa45bb5e054fdbfdc16a61",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab6761610000517450aa45bb5e054fdbfdc16a61",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f17850aa45bb5e054fdbfdc16a61",
+          "width": 160
+        }
+      ],
+      "name": "SALÒ",
+      "popularity": 44,
+      "type": "artist",
+      "uri": "spotify:artist:49uauFOxmzTD83IUpZPdLz"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/4M84umUNRbZy1mJleyyRM9"
+      },
+      "followers": {
+        "href": null,
+        "total": 375962
+      },
+      "genres": [
+        "electroclash",
+        "french house",
+        "electro",
+        "electronica"
+      ],
+      "href": "https://api.spotify.com/v1/artists/4M84umUNRbZy1mJleyyRM9",
+      "id": "4M84umUNRbZy1mJleyyRM9",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb2a3fcb5349ba832f2aabe452",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab676161000051742a3fcb5349ba832f2aabe452",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f1782a3fcb5349ba832f2aabe452",
+          "width": 160
+        }
+      ],
+      "name": "Vitalic",
+      "popularity": 54,
+      "type": "artist",
+      "uri": "spotify:artist:4M84umUNRbZy1mJleyyRM9"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/4l8xPGtl6DHR2uvunqrl8r"
+      },
+      "followers": {
+        "href": null,
+        "total": 391441
+      },
+      "genres": [
+        "krautrock",
+        "space rock",
+        "progressive rock",
+        "psychedelic rock",
+        "experimental",
+        "art rock",
+        "proto-punk"
+      ],
+      "href": "https://api.spotify.com/v1/artists/4l8xPGtl6DHR2uvunqrl8r",
+      "id": "4l8xPGtl6DHR2uvunqrl8r",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb5cf2f3f47eceb202e7166078",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab676161000051745cf2f3f47eceb202e7166078",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f1785cf2f3f47eceb202e7166078",
+          "width": 160
+        }
+      ],
+      "name": "CAN",
+      "popularity": 47,
+      "type": "artist",
+      "uri": "spotify:artist:4l8xPGtl6DHR2uvunqrl8r"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/4zKYrXs8iN4AeHmO8ZxNqp"
+      },
+      "followers": {
+        "href": null,
+        "total": 440110
+      },
+      "genres": [
+        "dream pop"
+      ],
+      "href": "https://api.spotify.com/v1/artists/4zKYrXs8iN4AeHmO8ZxNqp",
+      "id": "4zKYrXs8iN4AeHmO8ZxNqp",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5ebfb2743eafabeee1bd1fe6e90",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174fb2743eafabeee1bd1fe6e90",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178fb2743eafabeee1bd1fe6e90",
+          "width": 160
+        }
+      ],
+      "name": "Still Corners",
+      "popularity": 63,
+      "type": "artist",
+      "uri": "spotify:artist:4zKYrXs8iN4AeHmO8ZxNqp"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/5PyU5aVBI66v0pkCIvEJfu"
+      },
+      "followers": {
+        "href": null,
+        "total": 157636
+      },
+      "genres": [
+        "french indie pop",
+        "french pop",
+        "french house"
+      ],
+      "href": "https://api.spotify.com/v1/artists/5PyU5aVBI66v0pkCIvEJfu",
+      "id": "5PyU5aVBI66v0pkCIvEJfu",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb26b1433693a8e356b430f1fe",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab6761610000517426b1433693a8e356b430f1fe",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f17826b1433693a8e356b430f1fe",
+          "width": 160
+        }
+      ],
+      "name": "Flavien Berger",
+      "popularity": 48,
+      "type": "artist",
+      "uri": "spotify:artist:5PyU5aVBI66v0pkCIvEJfu"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/5TkylUv5ysSbNoawmn3PBj"
+      },
+      "followers": {
+        "href": null,
+        "total": 254592
+      },
+      "genres": [
+        "french indie pop"
+      ],
+      "href": "https://api.spotify.com/v1/artists/5TkylUv5ysSbNoawmn3PBj",
+      "id": "5TkylUv5ysSbNoawmn3PBj",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb532aba58910cf4e0bb811065",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174532aba58910cf4e0bb811065",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178532aba58910cf4e0bb811065",
+          "width": 160
+        }
+      ],
+      "name": "Agar Agar",
+      "popularity": 45,
+      "type": "artist",
+      "uri": "spotify:artist:5TkylUv5ysSbNoawmn3PBj"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/5cmqnZNaNDqgcsTOkQUmqB"
+      },
+      "followers": {
+        "href": null,
+        "total": 20522
+      },
+      "genres": [
+        "indie dance"
+      ],
+      "href": "https://api.spotify.com/v1/artists/5cmqnZNaNDqgcsTOkQUmqB",
+      "id": "5cmqnZNaNDqgcsTOkQUmqB",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5ebdb4d0c98b2c2acca8492af97",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174db4d0c98b2c2acca8492af97",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178db4d0c98b2c2acca8492af97",
+          "width": 160
+        }
+      ],
+      "name": "Perel",
+      "popularity": 30,
+      "type": "artist",
+      "uri": "spotify:artist:5cmqnZNaNDqgcsTOkQUmqB"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/6q8cNe6Wif1WvM97vcFD8O"
+      },
+      "followers": {
+        "href": null,
+        "total": 168585
+      },
+      "genres": [
+        "french indie pop"
+      ],
+      "href": "https://api.spotify.com/v1/artists/6q8cNe6Wif1WvM97vcFD8O",
+      "id": "6q8cNe6Wif1WvM97vcFD8O",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5ebe2918bff8fd6e6ab3b92383e",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174e2918bff8fd6e6ab3b92383e",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178e2918bff8fd6e6ab3b92383e",
+          "width": 160
+        }
+      ],
+      "name": "AaRON",
+      "popularity": 54,
+      "type": "artist",
+      "uri": "spotify:artist:6q8cNe6Wif1WvM97vcFD8O"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/32xpatEEfhOwG7a1YQjCcX"
+      },
+      "followers": {
+        "href": null,
+        "total": 267
+      },
+      "genres": [],
+      "href": "https://api.spotify.com/v1/artists/32xpatEEfhOwG7a1YQjCcX",
+      "id": "32xpatEEfhOwG7a1YQjCcX",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb0cf332d92aeb992d7ae14ffd",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab676161000051740cf332d92aeb992d7ae14ffd",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f1780cf332d92aeb992d7ae14ffd",
+          "width": 160
+        }
+      ],
+      "name": "Daimen Seid",
+      "popularity": 19,
+      "type": "artist",
+      "uri": "spotify:artist:32xpatEEfhOwG7a1YQjCcX"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/4Yttlv9ndGjCDCVLqM7ACq"
+      },
+      "followers": {
+        "href": null,
+        "total": 2866505
+      },
+      "genres": [
+        "german hip hop",
+        "german pop"
+      ],
+      "href": "https://api.spotify.com/v1/artists/4Yttlv9ndGjCDCVLqM7ACq",
+      "id": "4Yttlv9ndGjCDCVLqM7ACq",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb63efaf5ffb7ecc44e25a72cf",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab6761610000517463efaf5ffb7ecc44e25a72cf",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f17863efaf5ffb7ecc44e25a72cf",
+          "width": 160
+        }
+      ],
+      "name": "Sido",
+      "popularity": 77,
+      "type": "artist",
+      "uri": "spotify:artist:4Yttlv9ndGjCDCVLqM7ACq"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/04Zh21lNHZb2MCCcRcN2pc"
+      },
+      "followers": {
+        "href": null,
+        "total": 42925
+      },
+      "genres": [],
+      "href": "https://api.spotify.com/v1/artists/04Zh21lNHZb2MCCcRcN2pc",
+      "id": "04Zh21lNHZb2MCCcRcN2pc",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb1489fba3bdd7cc7d8f6b3845",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab676161000051741489fba3bdd7cc7d8f6b3845",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f1781489fba3bdd7cc7d8f6b3845",
+          "width": 160
+        }
+      ],
+      "name": "Sorcha Richardson",
+      "popularity": 42,
+      "type": "artist",
+      "uri": "spotify:artist:04Zh21lNHZb2MCCcRcN2pc"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/2L3kwZFd16zjHz9a5kEPAm"
+      },
+      "followers": {
+        "href": null,
+        "total": 380427
+      },
+      "genres": [],
+      "href": "https://api.spotify.com/v1/artists/2L3kwZFd16zjHz9a5kEPAm",
+      "id": "2L3kwZFd16zjHz9a5kEPAm",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5ebae55b02493e33748326dce02",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174ae55b02493e33748326dce02",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178ae55b02493e33748326dce02",
+          "width": 160
+        }
+      ],
+      "name": "Ane Brun",
+      "popularity": 60,
+      "type": "artist",
+      "uri": "spotify:artist:2L3kwZFd16zjHz9a5kEPAm"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/2mcNCn1qbZUQ3J9KHapUxj"
+      },
+      "followers": {
+        "href": null,
+        "total": 431004
+      },
+      "genres": [
+        "french indie pop"
+      ],
+      "href": "https://api.spotify.com/v1/artists/2mcNCn1qbZUQ3J9KHapUxj",
+      "id": "2mcNCn1qbZUQ3J9KHapUxj",
+      "images": [
+        {
+          "height": 777,
+          "url": "https://i.scdn.co/image/cec237756f0fccb3a0c2abe8ed0ac3d7278b646e",
+          "width": 776
+        },
+        {
+          "height": 641,
+          "url": "https://i.scdn.co/image/0d94f0d43132aa9762a9958e4eba50c049d956ce",
+          "width": 640
+        },
+        {
+          "height": 200,
+          "url": "https://i.scdn.co/image/14b80a920ea2eada46ea9124ee994fa68c43d641",
+          "width": 200
+        },
+        {
+          "height": 64,
+          "url": "https://i.scdn.co/image/a26d11afd58fc9ab582e7f2001a592023a192c34",
+          "width": 64
+        }
+      ],
+      "name": "The Dø",
+      "popularity": 51,
+      "type": "artist",
+      "uri": "spotify:artist:2mcNCn1qbZUQ3J9KHapUxj"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/3KuNrap7xPWVJCyBHAE4le"
+      },
+      "followers": {
+        "href": null,
+        "total": 39387
+      },
+      "genres": [
+        "nu disco",
+        "disco house",
+        "disco"
+      ],
+      "href": "https://api.spotify.com/v1/artists/3KuNrap7xPWVJCyBHAE4le",
+      "id": "3KuNrap7xPWVJCyBHAE4le",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5ebe375e8ab215d030257f979b2",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174e375e8ab215d030257f979b2",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178e375e8ab215d030257f979b2",
+          "width": 160
+        }
+      ],
+      "name": "Midnight Magic",
+      "popularity": 46,
+      "type": "artist",
+      "uri": "spotify:artist:3KuNrap7xPWVJCyBHAE4le"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/600GgDUq9kzGJgNIrVsWfz"
+      },
+      "followers": {
+        "href": null,
+        "total": 55988
+      },
+      "genres": [],
+      "href": "https://api.spotify.com/v1/artists/600GgDUq9kzGJgNIrVsWfz",
+      "id": "600GgDUq9kzGJgNIrVsWfz",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5ebef2f2b8906ca87584c1290df",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174ef2f2b8906ca87584c1290df",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178ef2f2b8906ca87584c1290df",
+          "width": 160
+        }
+      ],
+      "name": "Habibi",
+      "popularity": 35,
+      "type": "artist",
+      "uri": "spotify:artist:600GgDUq9kzGJgNIrVsWfz"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/6Jrxnp0JgqmeUX1veU591p"
+      },
+      "followers": {
+        "href": null,
+        "total": 916843
+      },
+      "genres": [],
+      "href": "https://api.spotify.com/v1/artists/6Jrxnp0JgqmeUX1veU591p",
+      "id": "6Jrxnp0JgqmeUX1veU591p",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb8d7a5250b491f705d4f060b6",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab676161000051748d7a5250b491f705d4f060b6",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f1788d7a5250b491f705d4f060b6",
+          "width": 160
+        }
+      ],
+      "name": "Santigold",
+      "popularity": 71,
+      "type": "artist",
+      "uri": "spotify:artist:6Jrxnp0JgqmeUX1veU591p"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/6sKLLGj7SqbP2qDBdEOoZ6"
+      },
+      "followers": {
+        "href": null,
+        "total": 107606
+      },
+      "genres": [
+        "trip hop",
+        "downtempo"
+      ],
+      "href": "https://api.spotify.com/v1/artists/6sKLLGj7SqbP2qDBdEOoZ6",
+      "id": "6sKLLGj7SqbP2qDBdEOoZ6",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eba3375edf159c40d591057d20",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174a3375edf159c40d591057d20",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178a3375edf159c40d591057d20",
+          "width": 160
+        }
+      ],
+      "name": "Martina Topley-Bird",
+      "popularity": 54,
+      "type": "artist",
+      "uri": "spotify:artist:6sKLLGj7SqbP2qDBdEOoZ6"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/7fh7bwX9qV60tLxxsp9bTe"
+      },
+      "followers": {
+        "href": null,
+        "total": 153906
+      },
+      "genres": [
+        "madchester",
+        "art rock",
+        "post-punk"
+      ],
+      "href": "https://api.spotify.com/v1/artists/7fh7bwX9qV60tLxxsp9bTe",
+      "id": "7fh7bwX9qV60tLxxsp9bTe",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5ebf98141caf6e0f482521decfd",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174f98141caf6e0f482521decfd",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178f98141caf6e0f482521decfd",
+          "width": 160
+        }
+      ],
+      "name": "The Durutti Column",
+      "popularity": 50,
+      "type": "artist",
+      "uri": "spotify:artist:7fh7bwX9qV60tLxxsp9bTe"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/4cohcn6lAkdQIAt3q5C4e2"
+      },
+      "followers": {
+        "href": null,
+        "total": 73584
+      },
+      "genres": [
+        "german indie",
+        "german indie pop",
+        "neue deutsche welle"
+      ],
+      "href": "https://api.spotify.com/v1/artists/4cohcn6lAkdQIAt3q5C4e2",
+      "id": "4cohcn6lAkdQIAt3q5C4e2",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb45fc2960e175f650637e2606",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab6761610000517445fc2960e175f650637e2606",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f17845fc2960e175f650637e2606",
+          "width": 160
+        }
+      ],
+      "name": "BIBIZA",
+      "popularity": 53,
+      "type": "artist",
+      "uri": "spotify:artist:4cohcn6lAkdQIAt3q5C4e2"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/0cmWgDlu9CwTgxPhf403hb"
+      },
+      "followers": {
+        "href": null,
+        "total": 1559864
+      },
+      "genres": [
+        "trip hop",
+        "downtempo",
+        "nu jazz",
+        "electronic"
+      ],
+      "href": "https://api.spotify.com/v1/artists/0cmWgDlu9CwTgxPhf403hb",
+      "id": "0cmWgDlu9CwTgxPhf403hb",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5ebc66e2d7422967d6f6f5ab905",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174c66e2d7422967d6f6f5ab905",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178c66e2d7422967d6f6f5ab905",
+          "width": 160
+        }
+      ],
+      "name": "Bonobo",
+      "popularity": 66,
+      "type": "artist",
+      "uri": "spotify:artist:0cmWgDlu9CwTgxPhf403hb"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/23bTAvgtZrtRCWgEtqxQwA"
+      },
+      "followers": {
+        "href": null,
+        "total": 47474
+      },
+      "genres": [
+        "electro"
+      ],
+      "href": "https://api.spotify.com/v1/artists/23bTAvgtZrtRCWgEtqxQwA",
+      "id": "23bTAvgtZrtRCWgEtqxQwA",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb41aa5f95b215889d93d9a5a6",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab6761610000517441aa5f95b215889d93d9a5a6",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f17841aa5f95b215889d93d9a5a6",
+          "width": 160
+        }
+      ],
+      "name": "Irène Drésel",
+      "popularity": 40,
+      "type": "artist",
+      "uri": "spotify:artist:23bTAvgtZrtRCWgEtqxQwA"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/2HGAZDmVV3GAH4XFAZdvSG"
+      },
+      "followers": {
+        "href": null,
+        "total": 139696
+      },
+      "genres": [
+        "french indie pop",
+        "french house"
+      ],
+      "href": "https://api.spotify.com/v1/artists/2HGAZDmVV3GAH4XFAZdvSG",
+      "id": "2HGAZDmVV3GAH4XFAZdvSG",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5ebc505302afd088626690d18a7",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174c505302afd088626690d18a7",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178c505302afd088626690d18a7",
+          "width": 160
+        }
+      ],
+      "name": "Isaac Delusion",
+      "popularity": 54,
+      "type": "artist",
+      "uri": "spotify:artist:2HGAZDmVV3GAH4XFAZdvSG"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/3AmgGrYHXqgbmZ2yKoIVzO"
+      },
+      "followers": {
+        "href": null,
+        "total": 531315
+      },
+      "genres": [
+        "dream pop"
+      ],
+      "href": "https://api.spotify.com/v1/artists/3AmgGrYHXqgbmZ2yKoIVzO",
+      "id": "3AmgGrYHXqgbmZ2yKoIVzO",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb88d5b9c2caddb3f153ac625d",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab6761610000517488d5b9c2caddb3f153ac625d",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f17888d5b9c2caddb3f153ac625d",
+          "width": 160
+        }
+      ],
+      "name": "Warpaint",
+      "popularity": 47,
+      "type": "artist",
+      "uri": "spotify:artist:3AmgGrYHXqgbmZ2yKoIVzO"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/6lq9zv8FElQShSuFYolkp5"
+      },
+      "followers": {
+        "href": null,
+        "total": 1696
+      },
+      "genres": [],
+      "href": "https://api.spotify.com/v1/artists/6lq9zv8FElQShSuFYolkp5",
+      "id": "6lq9zv8FElQShSuFYolkp5",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5ebe72013cfa72e1d2867910aa7",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174e72013cfa72e1d2867910aa7",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178e72013cfa72e1d2867910aa7",
+          "width": 160
+        }
+      ],
+      "name": "Louis Ottley",
+      "popularity": 32,
+      "type": "artist",
+      "uri": "spotify:artist:6lq9zv8FElQShSuFYolkp5"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/5kO3K7cwt3Jq24Pb0km9PC"
+      },
+      "followers": {
+        "href": null,
+        "total": 22084
+      },
+      "genres": [],
+      "href": "https://api.spotify.com/v1/artists/5kO3K7cwt3Jq24Pb0km9PC",
+      "id": "5kO3K7cwt3Jq24Pb0km9PC",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb4b7f2baf1f55c99934aeed7c",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab676161000051744b7f2baf1f55c99934aeed7c",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f1784b7f2baf1f55c99934aeed7c",
+          "width": 160
+        }
+      ],
+      "name": "Beaks",
+      "popularity": 44,
+      "type": "artist",
+      "uri": "spotify:artist:5kO3K7cwt3Jq24Pb0km9PC"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/0NscG1sENWBbNcF8Wj5yLs"
+      },
+      "followers": {
+        "href": null,
+        "total": 9856
+      },
+      "genres": [
+        "french indie pop",
+        "french pop"
+      ],
+      "href": "https://api.spotify.com/v1/artists/0NscG1sENWBbNcF8Wj5yLs",
+      "id": "0NscG1sENWBbNcF8Wj5yLs",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb452ef817c71965442bbf86c1",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174452ef817c71965442bbf86c1",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178452ef817c71965442bbf86c1",
+          "width": 160
+        }
+      ],
+      "name": "Marlon Magnée",
+      "popularity": 51,
+      "type": "artist",
+      "uri": "spotify:artist:0NscG1sENWBbNcF8Wj5yLs"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/1HvH97rzvCH6lfnLlgyfke"
+      },
+      "followers": {
+        "href": null,
+        "total": 189483
+      },
+      "genres": [],
+      "href": "https://api.spotify.com/v1/artists/1HvH97rzvCH6lfnLlgyfke",
+      "id": "1HvH97rzvCH6lfnLlgyfke",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb3776afbc0055ec4f9163a19c",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab676161000051743776afbc0055ec4f9163a19c",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f1783776afbc0055ec4f9163a19c",
+          "width": 160
+        }
+      ],
+      "name": "Genesis Owusu",
+      "popularity": 56,
+      "type": "artist",
+      "uri": "spotify:artist:1HvH97rzvCH6lfnLlgyfke"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/3UtzOHYm3lQALkKzVD4wyO"
+      },
+      "followers": {
+        "href": null,
+        "total": 183529
+      },
+      "genres": [],
+      "href": "https://api.spotify.com/v1/artists/3UtzOHYm3lQALkKzVD4wyO",
+      "id": "3UtzOHYm3lQALkKzVD4wyO",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5eb257b47af6ca3a62995dfef9a",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174257b47af6ca3a62995dfef9a",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178257b47af6ca3a62995dfef9a",
+          "width": 160
+        }
+      ],
+      "name": "Fcukers",
+      "popularity": 65,
+      "type": "artist",
+      "uri": "spotify:artist:3UtzOHYm3lQALkKzVD4wyO"
+    },
+    {
+      "external_urls": {
+        "spotify": "https://open.spotify.com/artist/4388BfCZqej42gG0DE4TlX"
+      },
+      "followers": {
+        "href": null,
+        "total": 9143
+      },
+      "genres": [],
+      "href": "https://api.spotify.com/v1/artists/4388BfCZqej42gG0DE4TlX",
+      "id": "4388BfCZqej42gG0DE4TlX",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab6761610000e5ebaf5a29a76a51d2752a997cf1",
+          "width": 640
+        },
+        {
+          "height": 320,
+          "url": "https://i.scdn.co/image/ab67616100005174af5a29a76a51d2752a997cf1",
+          "width": 320
+        },
+        {
+          "height": 160,
+          "url": "https://i.scdn.co/image/ab6761610000f178af5a29a76a51d2752a997cf1",
+          "width": 160
+        }
+      ],
+      "name": "Mariam The Believer",
+      "popularity": 25,
+      "type": "artist",
+      "uri": "spotify:artist:4388BfCZqej42gG0DE4TlX"
+    }
+  ]
+}

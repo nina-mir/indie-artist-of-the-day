@@ -8,3 +8,6 @@ node_modules
 next-env.d.ts
 tsconfig.tsbuildinfo
 artifacts
+
+# data uncomment the following line to protect your spotify data	
+# data/spotify/
