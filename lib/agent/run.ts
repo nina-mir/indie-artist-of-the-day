@@ -4,7 +4,7 @@ import { model } from "../llm";
 import { notte, ensureProfile, startAgentSession, stopSession } from "../notte";
 import { initTracing, observe, updateCurrentTrace, getCurrentTraceId, flushTraces } from "../tracing";
 import { read, update, id, now, type Run } from "../store";
-import { getChore } from "./chores";
+import { getChore, type Chore } from "./chores";
 import { buildTools, type ToolCtx } from "./tools";
 import { learnFromRun, lessonsFor } from "./learn";
 import { notify } from "../adapters/notify";
@@ -19,8 +19,17 @@ const SYSTEM = `You are a careful personal agent that does chores in a real brow
 export type RunOptions = { userId?: string; maxSteps?: number; onStart?: (run: Run) => void };
 
 export async function runChore(choreId: string, opts: RunOptions = {}): Promise<Run> {
+  if (choreId === "pay-artist-of-the-day") {
+    const { runArtistOfTheDay } = await import("./artistOfTheDay");
+    return runArtistOfTheDay(opts);
+  }
+  return runChoreWith(getChore(choreId), opts);
+}
+
+/** Run one chore definition. Also used for chores built at runtime (see artistOfTheDay.ts). */
+export async function runChoreWith(chore: Chore, opts: RunOptions = {}): Promise<Run> {
   initTracing();
-  const chore = getChore(choreId);
+  const choreId = chore.id;
   const userId = opts.userId ?? "me";
   const profileId = await ensureProfile(userId);
   const run: Run = { id: id("run"), userId, choreId, status: "running", steps: [], startedAt: now() };

@@ -52,3 +52,45 @@ describe("approvals", () => {
     expect(second.decidedBy).toMatch(/daily limit/);
   });
 });
+
+describe("spentTodayUsd", () => {
+  const payment = {
+    runId: "r1", action: "payment", payee: "Artist", amountUsd: 1.29,
+    reason: "", status: "approved", used: true,
+  } as const;
+
+  it("counts retries once but keeps distinct payees, amounts and runs", async () => {
+    const { update, spentTodayUsd, now } = await load();
+    const base = { ...payment, createdAt: now() };
+    update((db) => db.approvals.push(
+      { ...base, id: "1" },
+      { ...base, id: "2", payee: "ARTIST" },
+    ));
+    expect(spentTodayUsd()).toBe(1.29);
+    update((db) => db.approvals.push(
+      { ...base, id: "3", payee: "Other" },
+      { ...base, id: "4", amountUsd: 2 },
+      { ...base, id: "5", runId: "r2" },
+    ));
+    expect(spentTodayUsd()).toBeCloseTo(5.87);
+  });
+
+  it("counts 15:55 and 16:05 Pacific together until local midnight", async () => {
+    vi.stubEnv("USER_TIMEZONE", "America/Los_Angeles");
+    try {
+      const { update, spentTodayUsd } = await load();
+      vi.useFakeTimers();
+      vi.setSystemTime(new Date("2026-01-10T16:10:00-08:00"));
+      update((db) => db.approvals.push(
+        { ...payment, id: "1", createdAt: "2026-01-10T23:55:00Z" },
+        { ...payment, id: "2", runId: "r2", createdAt: "2026-01-11T00:05:00Z" },
+      ));
+      expect(spentTodayUsd()).toBe(2.58);
+      vi.setSystemTime(new Date("2026-01-11T00:00:00-08:00"));
+      expect(spentTodayUsd()).toBe(0);
+    } finally {
+      vi.useRealTimers();
+      vi.unstubAllEnvs();
+    }
+  });
+});

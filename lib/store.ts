@@ -47,7 +47,13 @@ type DB = {
   messages: Message[];
   /** Where to send Photon updates. Captured from the first inbound message. */
   photonSpace?: { spaceId: string; senderId?: string };
+  /** Artist of the day: Bandcamp scout results per Spotify artist id, so the next run doesn't re-browse. */
+  scoutCache?: Record<string, ScoutCacheEntry>;
+  /** Artists already paid (simulated), so each day picks someone new. */
+  paidArtists?: PaidArtist[];
 };
+export type ScoutCacheEntry = { at: string; result: unknown };
+export type PaidArtist = { artistId: string; name: string; track: string; amountUsd: number; runId: string; at: string };
 
 const empty = (): DB => ({ users: [], sites: [], runs: [], approvals: [], lessons: [], messages: [] });
 const file = () => path.resolve(config.dataDir, "db.json");

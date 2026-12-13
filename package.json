@@ -12,6 +12,7 @@
     "start": "next start --port 3000",
     "chore": "tsx --env-file-if-exists=.env scripts/chore.ts",
     "doctor": "tsx --env-file-if-exists=.env scripts/doctor.ts",
+    "reset-today": "tsx --env-file-if-exists=.env scripts/reset-today.ts",
     "test": "vitest run",
     "test:live": "tsx --env-file-if-exists=.env scripts/e2e-notte.ts",
     "typecheck": "tsc --noEmit",

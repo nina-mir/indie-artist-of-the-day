@@ -35,6 +35,15 @@ export const chores: Chore[] = [
     successCheck: "Does the page confirm that the bill payment to Bay Power & Light was completed?",
   },
   {
+    // Runs lib/agent/artistOfTheDay.ts: Bandcamp scout (read-only) -> simulated payment on ParaBank.
+    id: "pay-artist-of-the-day",
+    title: "Support an independent artist I listen to (Bandcamp scout + ParaBank demo payment)",
+    loginUrl: "https://parabank.parasoft.com/parabank/index.htm",
+    startUrl: "https://bandcamp.com/",
+    task: "Find an artist from my Spotify top artists on Bandcamp with a single track within today's budget, then pay them that amount on ParaBank (simulated).",
+    successCheck: "Does the page confirm that the bill payment was completed?",
+  },
+  {
     id: "cancel-membership",
     title: "Cancel a membership (template)",
     loginUrl: "https://example.com/",
@@ -54,8 +63,14 @@ export const chores: Chore[] = [
   },
 ];
 
+/** Chores built at runtime (e.g. today's artist payment, whose payee and amount come from the scout). */
+const runtime = new Map<string, Chore>();
+export function setRuntimeChore(c: Chore) {
+  runtime.set(c.id, c);
+}
+
 export function getChore(id: string): Chore {
-  const c = chores.find((x) => x.id === id);
+  const c = runtime.get(id) ?? chores.find((x) => x.id === id);
   if (!c) throw new Error(`Unknown chore "${id}". Known: ${chores.map((x) => x.id).join(", ")}`);
   return c;
 }

@@ -91,3 +91,14 @@ export async function stopSession(sessionId: string) {
     return { status: "closed", error: String(e) };
   }
 }
+
+/** Scout session for public pages (Bandcamp): no profile, nothing to log in to, nothing saved. */
+export async function startScoutSession() {
+  const s = await notte().sessions.start({
+    ...base(),
+    idle_timeout_minutes: 5,
+    max_duration_minutes: 20,
+    tags: { purpose: "scout" },
+  });
+  return { sessionId: s.session_id, viewerUrl: embedUrl(s.viewer_url ?? "") };
+}

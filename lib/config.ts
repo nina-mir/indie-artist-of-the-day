@@ -18,6 +18,7 @@ export const config = {
   trust: {
     maxPerPaymentUsd: num(process.env.MAX_PER_PAYMENT_USD, 100),
     maxDailyUsd: num(process.env.MAX_DAILY_USD, 200),
+    userTimezone: process.env.USER_TIMEZONE || Intl.DateTimeFormat().resolvedOptions().timeZone,
     // Comma-separated payee allowlist. Empty = any payee (still needs approval).
     allowedPayees: (process.env.ALLOWED_PAYEES ?? "").split(",").map((s) => s.trim()).filter(Boolean),
     approvalTimeoutSec: num(process.env.APPROVAL_TIMEOUT_SEC, 300),

@@ -8,10 +8,18 @@ import { notify } from "../adapters/notify";
 export type ApprovalInput = { runId: string; action: string; payee: string; amountUsd: number; reason: string };
 
 export function spentTodayUsd(): number {
-  const today = new Date().toISOString().slice(0, 10);
-  return read()
-    .approvals.filter((a) => a.status === "approved" && a.used && a.createdAt.startsWith(today))
-    .reduce((sum, a) => sum + a.amountUsd, 0);
+  const day = new Intl.DateTimeFormat("en-US", { timeZone: config.trust.userTimezone });
+  const today = day.format(new Date());
+  const seen = new Set<string>();
+  let total = 0;
+  for (const a of read().approvals) {
+    if (a.status !== "approved" || !a.used || day.format(new Date(a.createdAt)) !== today) continue;
+    const key = JSON.stringify([a.runId, a.payee.toLowerCase(), a.amountUsd]);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    total += a.amountUsd;
+  }
+  return total;
 }
 
 export function decide(approvalId: string, approve: boolean, by: string): Approval | undefined {
