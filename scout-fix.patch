@@ -1,0 +1,235 @@
+diff --git a/lib/artist/decide.ts b/lib/artist/decide.ts
+index 6d743c7..28cd638 100644
+--- a/lib/artist/decide.ts
++++ b/lib/artist/decide.ts
+@@ -7,6 +7,8 @@ export type SkipReason =
+   | "album only"
+   | "not priced in USD"
+   | "over budget"
++  | "no track pages found"
++  | "price unreadable"
+   | "no budget left today"
+   | "already paid"
+   | "error";
+@@ -91,7 +93,7 @@ export function decideTrack(offer: TrackOffer, budgetUsd: number): TrackDecision
+     amount = Number(offer.price);
+   }
+   // A price we couldn't read is never guessed.
+-  if (amount === undefined || !(amount > 0)) return { pick: false, reason: "album only" };
++  if (amount === undefined || !(amount > 0)) return { pick: false, reason: "price unreadable" };
+   if (!currency) return { pick: false, reason: "not priced in USD" };
+   if (amount > budgetUsd + 1e-9) return { pick: false, reason: "over budget" };
+   return { pick: true, amountUsd: Math.round(amount * 100) / 100 };
+@@ -99,7 +101,7 @@ export function decideTrack(offer: TrackOffer, budgetUsd: number): TrackDecision
+ 
+ /** When no track of an artist fits, report the most useful reason (over budget beats album only, etc). */
+ export function artistReason(reasons: SkipReason[]): SkipReason {
+-  const order: SkipReason[] = ["over budget", "not priced in USD", "album only", "error"];
++  const order: SkipReason[] = ["over budget", "not priced in USD", "album only", "price unreadable", "no track pages found", "error"];
+   return order.find((r) => reasons.includes(r)) ?? "album only";
+ }
+ 
+@@ -120,3 +122,43 @@ export function summarize(
+   const head = `Checked ${checked} artist${checked === 1 ? "" : "s"}${parts.length ? `: ${parts.join(", ")}` : ""}.`;
+   return pick ? `${head} Picked ${pick.artist}, "${pick.track}", $${pick.amountUsd.toFixed(2)}.` : `${head} No artist fits today's budget, so nothing was paid.`;
+ }
++
++/**
++ * A name-only match (none of my Spotify titles to compare) is only trusted when Bandcamp has exactly ONE artist
++ * with that name. Two "La Femme"s and no titles to tell them apart -> don't guess.
++ */
++export function nameOnlyAllowed(exactNameMatches: number, knownTitles: string[]): boolean {
++  return knownTitles.length > 0 || exactNameMatches === 1;
++}
++
++export const isTrackUrl = (u: string) => /\/track\/[^/?#]+/.test(u);
++export const isAlbumUrl = (u: string) => /\/album\/[^/?#]+/.test(u);
++
++export type Release = { title: string; url: string; kind: "album" | "track" };
++
++/**
++ * Releases from the real links on a Bandcamp page (read from the DOM, not from the model):
++ * same site only, /album/ or /track/ links, de-duplicated, title = first line of the link text (or the URL slug).
++ */
++export function releasesFromLinks(links: Array<{ href: string; text: string }>, origin: string): Release[] {
++  const seen = new Set<string>();
++  const out: Release[] = [];
++  for (const l of links) {
++    let url: URL;
++    try {
++      url = new URL(l.href, origin);
++    } catch {
++      continue;
++    }
++    if (url.origin !== new URL(origin).origin) continue;
++    const href = `${url.origin}${url.pathname}`;
++    const kind = isTrackUrl(href) ? "track" : isAlbumUrl(href) ? "album" : undefined;
++    if (!kind || seen.has(href)) continue;
++    seen.add(href);
++    const slug = decodeURIComponent(url.pathname.split("/").pop() ?? "").replace(/-/g, " ");
++    const title = (l.text ?? "").split("\n").map((t) => t.trim()).find(Boolean) ?? slug;
++    out.push({ title, url: href, kind });
++  }
++  return out;
++}
++
+diff --git a/lib/artist/scout.ts b/lib/artist/scout.ts
+index bfe76bc..64595f2 100644
+--- a/lib/artist/scout.ts
++++ b/lib/artist/scout.ts
+@@ -7,7 +7,10 @@ import { notte } from "../notte";
+ import { observe as traced, updateCurrentSpan } from "../tracing";
+ import { read, update, now } from "../store";
+ import type { Candidate } from "./spotify";
+-import { checkIdentity, decideTrack, namesMatch, titlesMatch, artistReason, type SkipReason, type TrackOffer, type Identity } from "./decide";
++import {
++  checkIdentity, decideTrack, namesMatch, titlesMatch, artistReason, nameOnlyAllowed, releasesFromLinks, isTrackUrl,
++  type SkipReason, type TrackOffer, type Identity, type Release,
++} from "./decide";
+ 
+ export type Pick = {
+   artistId: string;
+@@ -37,7 +40,6 @@ const ArtistPageSchema = z.object({
+   location: z.string().nullable(),
+   bio: z.string().nullable().describe("the artist's own short bio, if shown, max 400 characters"),
+ });
+-const AlbumSchema = z.object({ tracks: z.array(z.object({ title: z.string(), url: z.string().nullable() })) });
+ const TrackSchema = z.object({
+   isTrackPage: z.boolean(),
+   sellsTrackSeparately: z.boolean().describe("true only if THIS single track can be bought on its own (e.g. 'Buy Digital Track')"),
+@@ -47,6 +49,21 @@ const TrackSchema = z.object({
+   minimumPrice: z.number().nullable().describe("minimum for name-your-price, 0 if none"),
+ });
+ 
++/** Real links on the current page, straight from the DOM. The scraped text doesn't reliably keep them. */
++const LINKS_JS = `(() => [...document.querySelectorAll('a[href*="/album/"], a[href*="/track/"]')]
++  .slice(0, 200).map((a) => ({ href: a.href, text: (a.innerText || a.getAttribute('aria-label') || '').trim().slice(0, 200) })))()`;
++
++async function readLinks(sessionId: string): Promise<Array<{ href: string; text: string }>> {
++  const r = await notte().sessions.execute(sessionId, { type: "evaluate_js", code: LINKS_JS }).catch(() => undefined);
++  const raw = (r?.data as { markdown?: string } | undefined)?.markdown;
++  try {
++    const list = raw ? JSON.parse(raw) : [];
++    return Array.isArray(list) ? list : [];
++  } catch {
++    return [];
++  }
++}
++
+ async function readPage<T>(sessionId: string, url: string, schema: z.ZodType<T>, instruction: string): Promise<T> {
+   return traced({ name: "scout.read_page", type: "tool" }, async () => {
+     updateCurrentSpan({ metadata: { url } });
+@@ -100,44 +117,51 @@ export async function scoutArtist(
+     // 1. Is there an artist with this exact name on Bandcamp?
+     const search = await readPage(sessionId, `https://bandcamp.com/search?q=${encodeURIComponent(c.name)}&item_type=b`, SearchSchema,
+       "This is a Bandcamp search results page. List the ARTIST results.");
+-    const matches = search.results.filter((r) => namesMatch(r.name, c.name)).slice(0, 2);
+-    log("scout.search", { artist: c.name }, { results: search.results.map((r) => r.name), matches: matches.map((m) => m.url) });
++    const exact = search.results.filter((r) => namesMatch(r.name, c.name));
++    const matches = exact.slice(0, 2);
++    log("scout.search", { artist: c.name }, { results: search.results.map((r) => r.name), matches: exact.map((m) => m.url) });
+     if (!matches.length) return { ...base, reason: "not on Bandcamp" };
++    if (!nameOnlyAllowed(exact.length, c.knownTitles))
++      return { ...base, reason: "unsure it's the same band", detail: `${exact.length} Bandcamp artists are named "${c.name}" and none of my Spotify titles tell them apart` };
+ 
+     // 2. Same band? Check its releases against the titles I actually play on Spotify.
+-    let confirmed: { url: string; page: z.infer<typeof ArtistPageSchema>; identity: Identity } | undefined;
++    let confirmed: { url: string; page: z.infer<typeof ArtistPageSchema>; releases: Release[]; identity: Identity } | undefined;
+     for (const m of matches) {
+       const home = new URL(abs(m.url, "https://bandcamp.com")).origin;
+       const page = await readPage(sessionId, `${home}/music`, ArtistPageSchema, "This is a Bandcamp artist's page. List their releases, location and short bio.");
+-      const identity = checkIdentity(c.knownTitles, page.releases.map((r) => r.title), strictIdentity());
+-      log("scout.identity", { artist: c.name, url: home }, { identity, releases: page.releases.length });
++      // Real links from the DOM; the model's URLs are only a fallback, and never the page's own address.
++      let releases = releasesFromLinks(await readLinks(sessionId), home);
++      if (!releases.length) releases = releasesFromLinks(page.releases.map((r) => ({ href: r.url, text: r.title })), home);
++      const titles = [...releases.map((r) => r.title), ...page.releases.map((r) => r.title)];
++      const identity = checkIdentity(c.knownTitles, titles, strictIdentity());
++      log("scout.identity", { artist: c.name, url: home }, { identity, releases: releases.length, sample: releases.slice(0, 5) });
+       if (identity !== "not confirmed") {
+-        confirmed = { url: home, page, identity };
++        confirmed = { url: home, page, releases, identity };
+         break;
+       }
+     }
+     if (!confirmed) return { ...base, reason: "unsure it's the same band" };
+ 
+     // 3. Find a single track I can buy within today's budget. Prefer songs I actually listen to.
+-    const { page, url: home } = confirmed;
+-    const releases = page.releases.map((r) => ({ ...r, url: abs(r.url, home) }));
++    const { page, url: home, releases } = confirmed;
+     const known = (t: string) => c.knownTitles.some((k) => titlesMatch(k, t));
+-    let trackLinks = releases.filter((r) => r.kind === "track").sort((a, b) => Number(known(b.title)) - Number(known(a.title)));
++    let trackLinks: Release[] = releases.filter((r) => r.kind === "track").sort((a, b) => Number(known(b.title)) - Number(known(a.title)));
+     if (!trackLinks.length) {
+       const album = releases.find((r) => r.kind === "album" && known(r.title)) ?? releases.find((r) => r.kind === "album");
+-      if (!album) return { ...base, reason: "album only" };
+-      const al = await readPage(sessionId, album.url, AlbumSchema, "This is a Bandcamp album page. List its tracks with the link to each track page.");
+-      trackLinks = al.tracks
+-        .filter((t) => t.url)
+-        .map((t) => ({ title: t.title, url: abs(t.url!, home), kind: "track" as const }))
++      if (!album) return { ...base, reason: "no track pages found" };
++      const go = await notte().sessions.execute(sessionId, { type: "goto", url: album.url });
++      if (!go.success) throw new Error(`Could not open ${album.url}: ${go.message}`);
++      trackLinks = releasesFromLinks(await readLinks(sessionId), home)
++        .filter((r) => r.kind === "track")
+         .sort((a, b) => Number(known(b.title)) - Number(known(a.title)));
+-      if (!trackLinks.length) return { ...base, reason: "album only" };
++      log("scout.album", { artist: c.name, album: album.url }, { tracks: trackLinks.length, sample: trackLinks.slice(0, 5) });
++      if (!trackLinks.length) return { ...base, reason: "no track pages found" };
+     }
+ 
+     const reasons: SkipReason[] = [];
+     for (const t of trackLinks.slice(0, MAX_TRACK_PAGES)) {
+       const info = await readPage(sessionId, t.url, TrackSchema, "This is a Bandcamp track page. How can this single track be bought, and for how much?");
+-      const offer: TrackOffer = { title: t.title, url: t.url, ...info, sellsTrackSeparately: info.isTrackPage && info.sellsTrackSeparately };
++      const offer: TrackOffer = { title: t.title, url: t.url, ...info, sellsTrackSeparately: isTrackUrl(t.url) && info.sellsTrackSeparately };
+       const d = decideTrack(offer, budgetUsd);
+       log("scout.track", { artist: c.name, track: t.title, url: t.url, budgetUsd }, { offer, decision: d });
+       if (d.pick) {
+diff --git a/tests/artist.test.ts b/tests/artist.test.ts
+index efbd490..5968459 100644
+--- a/tests/artist.test.ts
++++ b/tests/artist.test.ts
+@@ -4,6 +4,7 @@ import os from "node:os";
+ import path from "node:path";
+ import {
+   normalize, namesMatch, titlesMatch, checkIdentity, decideTrack, artistReason, remainingBudget, summarize, NYP_ZERO_MIN_USD,
++  nameOnlyAllowed, releasesFromLinks, isTrackUrl,
+   type TrackOffer,
+ } from "@/lib/artist/decide";
+ import { loadCandidates } from "@/lib/artist/spotify";
+@@ -90,3 +91,33 @@ describe("Spotify export", () => {
+     expect(c[1].knownTitles).toEqual([]);
+   });
+ });
++
++describe("after the first live runs", () => {
++  it("reports an unreadable price as such, not as album only", () =>
++    expect(decideTrack(offer({ price: null }), 3)).toEqual({ pick: false, reason: "price unreadable" }));
++
++  it("refuses name-only when two Bandcamp artists share the name", () => {
++    expect(nameOnlyAllowed(2, [])).toBe(false); // two "La Femme"s, nothing to tell them apart
++    expect(nameOnlyAllowed(1, [])).toBe(true);
++    expect(nameOnlyAllowed(2, ["Sur la planche"])).toBe(true); // titles decide instead
++  });
++
++  it("reads real release links and ignores the page's own address", () => {
++    const home = "https://kidfrancescoli.bandcamp.com";
++    const links = [
++      { href: "https://kidfrancescoli.bandcamp.com/music", text: "music" },
++      { href: "https://kidfrancescoli.bandcamp.com/album/lovers?from=grid", text: "Lovers\nKid Francescoli" },
++      { href: "/track/sunset-blue", text: "Sunset Blue" },
++      { href: "https://kidfrancescoli.bandcamp.com/track/sunset-blue", text: "" },
++      { href: "https://otherartist.bandcamp.com/track/x", text: "Not theirs" },
++      { href: "https://kidfrancescoli.bandcamp.com/track/summer-is-gone", text: "" },
++    ];
++    expect(releasesFromLinks(links, home)).toEqual([
++      { title: "Lovers", url: "https://kidfrancescoli.bandcamp.com/album/lovers", kind: "album" },
++      { title: "Sunset Blue", url: "https://kidfrancescoli.bandcamp.com/track/sunset-blue", kind: "track" },
++      { title: "summer is gone", url: "https://kidfrancescoli.bandcamp.com/track/summer-is-gone", kind: "track" },
++    ]);
++    expect(isTrackUrl("https://x.bandcamp.com/music")).toBe(false);
++    expect(isTrackUrl("https://x.bandcamp.com/track/a-song")).toBe(true);
++  });
++});

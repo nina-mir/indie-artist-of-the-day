@@ -94,3 +94,27 @@ describe("spentTodayUsd", () => {
     }
   });
 });
+
+it("allows a retry under a $3 cap but charges a different amount separately", async () => {
+  process.env.MAX_DAILY_USD = "3";
+  const { requestApproval, update, now, read, decide, consumeApproval, spentTodayUsd } = await load();
+  const input = { runId: "r1", action: "payment", payee: "Artist", amountUsd: 1.29, reason: "" };
+  update((db) => db.approvals.push({
+    ...input, id: "prior", runId: "other", payee: "Store", amountUsd: 1,
+    status: "approved", used: true, createdAt: now(),
+  }));
+
+  for (const payee of ["Artist", "ARTIST"]) {
+    const pending = requestApproval({ ...input, payee }, { waitMs: 1000, pollMs: 10 });
+    const approval = read().approvals.at(-1)!;
+    expect(approval.status).toBe("pending");
+    decide(approval.id, true, "test");
+    expect((await pending).status).toBe("approved");
+    expect(consumeApproval(input.runId)?.id).toBe(approval.id);
+    expect(spentTodayUsd()).toBeCloseTo(2.29);
+  }
+
+  const different = await requestApproval({ ...input, amountUsd: 1.30 }, { waitMs: 0 });
+  expect(different.status).toBe("denied");
+  expect(different.decidedBy).toMatch(/daily limit/);
+});

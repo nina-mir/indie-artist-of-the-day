@@ -7,14 +7,19 @@ import { notify } from "../adapters/notify";
 
 export type ApprovalInput = { runId: string; action: string; payee: string; amountUsd: number; reason: string };
 
-export function spentTodayUsd(): number {
+function paymentKey({ runId, payee, amountUsd }: ApprovalInput): string {
+  return JSON.stringify([runId, payee.toLowerCase(), amountUsd]);
+}
+
+export function spentTodayUsd(exclude?: ApprovalInput): number {
   const day = new Intl.DateTimeFormat("en-US", { timeZone: config.trust.userTimezone });
   const today = day.format(new Date());
   const seen = new Set<string>();
+  if (exclude) seen.add(paymentKey(exclude));
   let total = 0;
   for (const a of read().approvals) {
     if (a.status !== "approved" || !a.used || day.format(new Date(a.createdAt)) !== today) continue;
-    const key = JSON.stringify([a.runId, a.payee.toLowerCase(), a.amountUsd]);
+    const key = paymentKey(a);
     if (seen.has(key)) continue;
     seen.add(key);
     total += a.amountUsd;
@@ -43,7 +48,8 @@ export function consumeApproval(runId: string): Approval | undefined {
 }
 
 export async function requestApproval(input: ApprovalInput, opts: { waitMs?: number; pollMs?: number } = {}): Promise<Approval> {
-  const limit = checkSpend(input, spentTodayUsd(), config.trust);
+  // checkSpend adds the requested amount, so omit any prior use of this payment.
+  const limit = checkSpend(input, spentTodayUsd(input), config.trust);
   const approval: Approval = { id: id("apr"), ...input, status: "pending", createdAt: now() };
   if (!limit.ok) {
     approval.status = "denied";

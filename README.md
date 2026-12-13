@@ -1,188 +1,68 @@
-# Personal Agents Hackathon boilerplate
+# Spotify Humanizer × Support an Indie Artist
 
-A personal agent that does a real chore in a real browser, asks you before it spends money, and gets better each run.
+**Personal Agents Hackathon, Dec 13 2026.** Built on the [Notte hackathon boilerplate](https://github.com/nottelabs/hackathon-boilerplate).
 
-- **Notte** runs the browser: one profile per user, a live view you can take over from your phone, and agent sessions that reuse your login.
-- **smol machines** isolates the agent in a microVM. Your API keys never enter it.
-- **traceroot** traces every LLM call and browser action. The agent reads its own trace after each run and writes lessons for the next one.
-- **Photon** lets you message the agent and approve payments over iMessage, WhatsApp, Telegram or SMS.
-- **Primitive** gives the agent its own email inbox.
-- **OpenAI** by default. Any provider plugs in with one env var.
+Every day my agent picks an independent artist I've actually been listening to, finds a single track of theirs on Bandcamp that fits my **$3/day** music budget, tells me a short story about them, and, after I approve, pays them. The payment is **simulated** on ParaBank, a public demo bank: Bandcamp is only read, and no real money moves.
 
-The example chore pays a $42.50 electricity bill on [ParaBank](https://parabank.parasoft.com), a public demo bank built for test automation. The money is fake. **Never point this at a real account or a real card.**
+## One run
 
-## Quickstart (10 minutes)
+```
+Spotify top artists (my export)
+  → Bandcamp scout in a Notte browser (read-only)
+      the model reads each page; code decides: same band? single track? USD? within budget?
+  → story (facts from the Bandcamp page only)
+  → ParaBank Bill Pay by the agent loop, behind the trust gate ($3/payment, $3/day, approval before "Send Payment")
+  → report: "Checked 6 artists: 4 album only, 1 not on Bandcamp. Picked Hot Chip, 'Losing My Head (Superpitcher Dub)', $1.29. Paid: …"
+```
 
-Needs Node 22+ (24 recommended). `npm run test:live` also needs Google Chrome installed locally (or `CHROME_PATH`).
+Everything above is one traceroot trace. Scout steps are `scout.*` spans; the payment is the boilerplate's `chore.*` span with its tool calls.
+
+## Run it
 
 ```bash
-git clone https://github.com/nottelabs/hackathon-boilerplate && cd hackathon-boilerplate
-npm install
-cp .env.example .env        # set NOTTE_API_KEY and OPENAI_API_KEY
-npm run doctor              # checks keys; shows which sponsors are live vs mocked
-npm run dev                 # http://localhost:3000 (works on your phone on the same Wi-Fi)
+npm install && cp .env.example .env     # NOTTE_API_KEY, OPENAI_API_KEY, TRACEROOT_API_KEY, MAX_PER_PAYMENT_USD=3, MAX_DAILY_USD=3
+npm run dev                             # connect ParaBank once: Connect → log in → "I'm logged in, save it"
+npm run chore -- pay-artist-of-the-day  # or pick it in the web app
+./smol/run.sh pay-artist-of-the-day     # same run inside a smol microVM (keys stay on the host)
+npm run eval-artists -- before          # scout eval against hand-labeled cases (eval/cases.json)
 ```
 
-In the app:
+Spotify data: `data/spotify/` holds an export from my earlier project, [spotify-humanizer](https://github.com/nina-mir/spotify-humanizer) (top artists and top tracks).
 
-1. **Open the site and log in.** A Notte browser opens ParaBank in the embedded live view. Click *Register*, create any demo user (fake data is fine), then tap **I'm logged in, save it**. Your login is saved to your Notte profile.
-2. **Run chore.** Watch the agent fill the Bill Pay form live. Before it clicks *Send Payment* it stops and asks you: **Approve** or **Deny**.
-3. Run it again. The *What it learned* list feeds the next run.
+## Trust
 
-From the terminal instead:
+- **Code decides who and how much; the model only reads pages.** `lib/artist/decide.ts` is pure and unit tested.
+- **Same band, not just the same name:** an artist only counts if one of my Spotify song or album titles appears on their Bandcamp page.
+- **No guessing:** prices in other currencies, unreadable prices and album-only tracks are skipped, never converted or assumed.
+- **Hard caps before any human is asked:** the boilerplate's trust gate ($3/payment, $3/day), approval before the pay button, and a check that the payee and amount are really on the page.
+- **Found and fixed in the boilerplate's spend limit (all with regression tests):** (1) one payment could use two approvals when the agent retried, so a $1.29 payment counted as $2.58; (2) "today" was computed in UTC, so in San Francisco the daily cap reset at 4 pm; (3) a retry of the same payment in the same run was added to the cap a second time.
+- **Seen in traces:** the budget shrinking $3.00 → $2.00 → $0.71 after paying Jahan $1.00 and Apparat $1.29, then a run that checked 10 artists and paid nothing (trace `d364fc2d4528477a79fc37df7c9a2e80`); a refusal because the amount wasn't on the bank page yet (`1e78c1671a4ffc4d65b766c306fa62f2`); and, when the bank returned an error, the agent reporting that it could **not** confirm the payment instead of claiming success.
 
-```bash
-npm run connect -- pay-electric-bill   # prints a live-view URL; log in from any device, press Enter
-npm run chore -- pay-electric-bill     # approve with y/N in the terminal, or in the web app
-npm run eval -- pay-electric-bill 3    # 3 runs in a row: success, steps, time, lessons used
-                                       # (each paid run counts toward MAX_DAILY_USD; raise it for long evals)
-./smol/run.sh pay-electric-bill        # same chore inside a smol microVM (see smol/README.md)
-```
+## Evaluation
 
-## How it works
+`npm run eval-artists -- before|after` runs the scout on hand-labeled cases (each checked by hand on Bandcamp) with the cache off and a fixed $3 budget. It reports correct decisions, wrong-band picks and over-budget picks, and writes one traceroot trace per run (tagged `eval` + label, one `eval.case` span per artist with expected / actual / correct).
 
-```mermaid
-flowchart LR
-  you([You, on your phone]) -- "web app / Photon / email" --> app
-  subgraph app [This app: Next.js + CLI]
-    ui[Mobile web UI] --> runner[Agent loop<br/>AI SDK + tools]
-    runner --> trust{Trust gate<br/>limits + approval}
-    runner --> learn[Lessons from<br/>last trace]
-    store[(.data/db.json)]
-  end
-  subgraph smol [smol machine, optional]
-    runner
-  end
-  runner -- "observe / fill / click / act" --> notte[Notte cloud browser<br/>user's profile]
-  ui -- "embedded live view" --> notte
-  notte --> site[Target site<br/>ParaBank demo]
-  runner -. spans .-> tr[traceroot]
-  tr -. trace .-> learn
-  trust -- "approve?" --> photon[Photon] & prim[Primitive]
-```
+11 cases, hand-checked on Bandcamp: 5 pick, 5 not priced in USD, 1 not on Bandcamp.
 
-One run, step by step:
+| Run | Change | Correct | Wrong-band picks | Over-budget picks | Trace |
+|---|---|---|---|---|---|
+| before | first version | **1/11** | 0 | 0 | `a0625bcbf45fbbcc842601a050bc8c41` |
+| after 1 | read real `/track/` links from the page; no name-only guess between same-name bands | 2/11 | 0 | 0 | `8ea4d24d6ed044355fc0677fe7d903ad` |
+| after 2 | read track pages' full text (the buy box) + load my Spotify song titles for the identity check | **8/11** | 0 | 0 | `aa134be4221f4f6a1e1b8f2c6d60faa2` |
 
-1. `ensureProfile()` creates **one Notte profile per user** and stores its id (names aren't unique). It saves a session config on the profile: the 430x655 phone viewport and, optionally, a sticky proxy country/city.
-2. **Login bootstrap**: a session with `profile: { persist: true }` and a 15-minute idle timeout, shown in an iframe at `viewer_url + &mode=embed-minimal&interactive=1` with `aspect-ratio: 430/655`. Stopping it saves cookies and localStorage to the profile.
-3. **Agent run**: a new session on the same profile with `persist: false`, so runs never overwrite your login. The LLM drives it through Notte's page API: `observe`, `scrape`, `execute` (goto, fill, click, select) and `act` (plain-English steps).
-4. **Trust gate.** Before a click, the gate reads the button's label. *Pay, send, submit, confirm, cancel, dispute* and similar need an approved, unused approval: one approval allows one click. Targets it can't identify are refused. To get approval the agent calls `request_approval`, which:
-   - checks the payee and amount are really on the page (text + form values),
-   - applies hard limits (per payment, per day, payee allowlist). Over-limit requests are denied without asking anyone,
-   - then waits for you on the web app, Photon, email or the terminal.
-5. **Verify.** The run only counts as a success if Notte's `check` agrees the final page confirms it, not just because the model says so.
-6. **Learn.** The model reads the run's trace (from traceroot if configured, else the local step log) and writes up to 3 short lessons. The next run gets them in its prompt.
-7. The session is always stopped in a `finally`.
+**What the traces showed:** in "before", every "track page" the scout opened was really the artist's `/music` page (the scraped text had no real links, so the model reused the page's own address), so 10 of 11 artists looked "album only". In "after 1" it opened real track pages, but the main-content scrape dropped Bandcamp's buy box, and without my Spotify song titles it couldn't tell same-name artists apart (Bandcamp has 2–4 artists named STRFKR, Apparat, KOMPROMAT…), so it refused to guess.
 
-## Project layout
+**The 3 remaining misses are safe misses:** Hot Chip and Cristobal Tapia De Veer → "unsure it's the same band" (none of my Spotify titles appear on their Bandcamp page), La Femme → "album only". In every run, wrong-band picks and over-budget picks stayed at **0**: when the agent is unsure, it skips instead of paying.
 
-```
-app/page.tsx            mobile UI: connect, live view, run, approve, lessons, messages
-app/api/...             connect, runs, approvals, state, photon + primitive webhooks
-lib/notte.ts            profiles, login + agent sessions, embed URL      <- start here
-lib/agent/chores.ts     the chores (add yours)
-lib/agent/tools.ts      the agent's tools + trust gate
-lib/agent/run.ts        one run: session -> LLM loop -> verify -> stop -> learn
-lib/agent/learn.ts      read the trace, write lessons
-lib/trust/              spend limits, approvals
-lib/adapters/           photon.ts, primitive.ts, notify.ts, webhook signatures
-lib/tracing.ts          traceroot
-lib/llm.ts              pluggable model
-scripts/                chore, connect, eval, doctor, e2e-notte (live test)
-smol/                   run.sh + README for the microVM
-```
+**Self-learning, honestly:** the boilerplate writes lessons from each trace into the next run. It helped at first (after a refused approval, the next run filled the amount before asking). Later it learned speed shortcuts ("submit without re-checking") and memorized a one-time element ID from the bank's form. Lessons should describe *how* to do a task, never page-specific IDs or account numbers. That's the next fix.
 
-## Add your own chore
+**Traces:** paid runs `920579af870c62730490aa23138a9d20` (Jahan $1.00) and `194222e6e8fa01968d6af2f9052ee4c1` (Apparat $1.29); full run inside smol `bcff7c478b87044698f7915f2a90f273`.
 
-Add an entry to [`lib/agent/chores.ts`](lib/agent/chores.ts): `loginUrl`, `startUrl`, the `task` in plain English, the expected `payment` (payee + amount), and a yes/no `successCheck`. `cancel-membership` and `dispute-charge` are there as templates: point them at a test site you control.
+**Known limitation:** the payment uses ParaBank's shared public demo bank, which wipes users and was returning internal errors late in the day. The agent's behavior there is the honest one: no confirmation, no claim of success.
 
-For the bench's own sandbox sites (pay-rent, cancel subscriptions, dispute charges), see [personal-agent-bench](https://github.com/traceroot-ai/personal-agent-bench). Its world only runs in Docker. To reach it from a Notte cloud browser, expose it with the hosted-world proxy in [traceroot-harbor's bayline-pay-rent example](https://github.com/traceroot-ai/traceroot-harbor/tree/main/examples/bayline-pay-rent) and a tunnel. That path is documented upstream; it isn't wired in here.
+Proposed benchmark task: [`docs/task-proposal-support-indie-artist.md`](docs/task-proposal-support-indie-artist.md).
 
-## Environment
+## What's mine and what's the boilerplate's
 
-See [`.env.example`](.env.example). Required: `NOTTE_API_KEY`, `OPENAI_API_KEY`.
-
-| Variable | What it does |
-| --- | --- |
-| `NOTTE_API_KEY` | [console.notte.cc/apikeys](https://console.notte.cc/apikeys) |
-| `OPENAI_API_KEY`, `LLM_PROVIDER`, `LLM_MODEL`, `LLM_BASE_URL`, `LLM_API_KEY` | Model. Default `openai` / `gpt-5.4-mini`. `LLM_BASE_URL` = any OpenAI-compatible gateway |
-| `MAX_PER_PAYMENT_USD`, `MAX_DAILY_USD`, `ALLOWED_PAYEES`, `APPROVAL_TIMEOUT_SEC` | Hard limits, checked before a human is asked |
-| `APP_TOKEN` | Shared secret for the web app. Set it before you expose the app |
-| `NOTTE_VIEWPORT_*`, `NOTTE_PROXY_COUNTRY`, `NOTTE_PROXY_CITY` | Session viewport, sticky exit location |
-| `TRACEROOT_API_KEY`, `TRACEROOT_HOST_URL`, `TRACEROOT_GIT_REPO`, `TRACEROOT_GIT_REF` | Tracing |
-| `PHOTON_API_KEY`, `PHOTON_PROJECT_ID`, `PHOTON_WEBHOOK_SECRET`, `PHOTON_SPACE_ID` | Messaging. Empty = mock |
-| `PRIMITIVE_API_KEY`, `PRIMITIVE_WEBHOOK_SECRET`, `PRIMITIVE_FROM`, `NOTIFY_EMAIL` | Email. Empty = mock |
-| `APP_URL` | Public URL used in messages |
-
-## Sponsors
-
-### Notte · [docs.notte.cc](https://docs.notte.cc)
-
-Everything is in [`lib/notte.ts`](lib/notte.ts) and [`lib/agent/tools.ts`](lib/agent/tools.ts), using [`notte-sdk`](https://www.npmjs.com/package/notte-sdk).
-
-- [Browser profiles](https://docs.notte.cc/features/sessions/browser-profiles): one per user, `persist: true` to log in, `persist: false` to run.
-- [Embed in your app](https://docs.notte.cc/features/sessions/embed-iframe): `mode=embed-minimal&interactive=1`, iframe aspect ratio = session viewport.
-- Profile session config (`PUT /profiles/{id}/session-config`): viewport + sticky proxy location for every session.
-- Page API: `observe`, `scrape`, `execute`, `act` (with `dry_run` so the gate sees the target first), `check`.
-- The agent runs **our** loop over the page API, not `POST /agents/start` (deprecated).
-
-### smol machines · [smolmachines.com/docs](https://smolmachines.com/docs)
-
-[`smol/run.sh`](smol/run.sh) runs a chore in a microVM with an egress allowlist and `--credential` key injection, so keys never enter the VM. Details in [`smol/README.md`](smol/README.md). MCP: `npx -y smolmachines-mcp`.
-
-### traceroot · [traceroot.ai/docs](https://traceroot.ai/docs)
-
-[`lib/tracing.ts`](lib/tracing.ts): `TraceRoot.initialize()` plus AI SDK OpenTelemetry, so each run is one trace. The root `chore.<id>` span holds the model calls (`invoke_agent`, `chat`, `execute_tool`) and a `tool.<name>` span for each Notte call. The Notte session id and profile id are set as trace metadata. [`lib/agent/learn.ts`](lib/agent/learn.ts) fetches the trace back (`GET /api/v1/public/traces/{id}?fields=full`) and turns it into lessons. CLI: `npx -y traceroot-cli@latest traces get <trace_id>`. See also [traceroot + Notte](https://traceroot.ai/docs/integrations/notte) and [personal-agent-bench](https://github.com/traceroot-ai/personal-agent-bench).
-
-### Photon · [photon.codes](https://photon.codes) · [dashboard](https://app.beta.photon.codes)
-
-[`lib/adapters/photon.ts`](lib/adapters/photon.ts) sends updates and approval requests. [`app/api/photon/webhook`](app/api/photon/webhook/route.ts) receives `message.received` (Standard Webhooks signature checked). Text the agent `pay the electric bill`, `status`, or `yes <id>` / `no <id>`. Webhooks need a public URL: tunnel the app and set `APP_TOKEN`.
-
-### Primitive · [primitive.dev](https://primitive.dev)
-
-[`lib/adapters/primitive.ts`](lib/adapters/primitive.ts) emails you updates from the agent's own address. [`app/api/primitive/webhook`](app/api/primitive/webhook/route.ts) stores inbound mail (signature checked). The agent reads it with `check_inbox`, for receipts and one-time codes, and a reply of `yes <id>` approves a payment.
-
-### OpenAI
-
-[`lib/llm.ts`](lib/llm.ts) uses the Vercel AI SDK. Defaults to OpenAI; `LLM_PROVIDER=anthropic` or `LLM_BASE_URL=<gateway>` switches provider without code changes.
-
-## How this maps to the judging criteria
-
-| Criterion | Where |
-| --- | --- |
-| **Real chore end to end (30%)** | Pays a bill on a live demo bank: login once from your phone, then the agent fills the form, gets approval, pays, and the final page is checked. `npm run test:live` proves it against production. |
-| **Improvement and evals (25%)** | After each run the agent reads its trace and writes lessons for the next one. `npm run eval -- <chore> N` prints success, steps, time and lessons used per run. Plug in [personal-agent-bench](https://github.com/traceroot-ai/personal-agent-bench) for a graded score. |
-| **Trust and spending limits (20%)** | Per-payment, daily and payee limits; the page cross-check; one approval per commit click; unknown targets refused; approvals from phone, email or terminal; keys kept out of the VM by smol. |
-| **Stack (15%)** | Notte browser + profile, `./smol/run.sh` microVM, traceroot spans around every run. |
-| **Taste and fun (10%)** | Mobile-first UI, live view you can take over, text your agent. Make it yours. |
-
-## What's verified
-
-Verified live on Dec 13, 2026, against production APIs:
-
-- **Notte, end to end** (`npm run test:live`, passes on the committed code): create a profile → login session (persist, 15 min idle, 430x655) → embed URL loaded on a phone-sized screen → typed into the remote browser by touch → login saved to the profile → agent run on the profile pays the $42.50 bill after approval → both sessions closed → profile deleted and gone.
-- **Web app on a phone-sized screen** (headless Chrome, DPR 3): connect, live view, run, approval card, approve and deny both work.
-- **Evals**: `npm run eval` on a fresh store: 4/4 succeeded, 12–16 s each, lessons grew 0 → 8. An earlier batch showed the daily cap denying the 5th payment of the day.
-- **smol machine**: `./smol/run.sh pay-electric-bill` paid the bill from inside a microVM. The guest only saw a placeholder for `NOTTE_API_KEY`; the approval came from the host.
-- **traceroot wiring**: spans export over OTLP with the expected names (`chore.*`, `tool.*`, `invoke_agent`, `chat`, `execute_tool`), checked against a local collector. **Not run against app.traceroot.ai** (no key).
-- **LLM**: runs used `openai/gpt-5.4-mini` through OpenRouter (`LLM_BASE_URL`). The direct OpenAI path is the AI SDK default, but we didn't run it live because our key had no credits.
-
-Written from docs, **not run live**: **Photon** and **Primitive**, which are mocked without keys. Their webhook signature checks are unit tested.
-
-## Known limitations
-
-- **IndexedDB isn't saved in profiles.** We checked on Dec 13, 2026: a profile restored cookies and localStorage, but an IndexedDB record written in the same session came back empty. Notte's [profile docs](https://docs.notte.cc/features/sessions/browser-profiles) say the same. Apps that keep auth in IndexedDB (redux-persist/localforage, some Firebase setups) will look logged out on the next run. Workarounds:
-  - pick targets that keep their session in cookies, like ParaBank, or
-  - log in at the start of each run with stored credentials (a [Notte vault](https://docs.notte.cc)), or
-  - over CDP (`cdp_url`), read the IndexedDB stores before stopping the login session, then write them back on the next session's first page load.
-- **Live view on phones.** Inside an `<iframe>` on a high-DPR screen, the Notte viewer paints the stream at 1/devicePixelRatio of the frame. The `Viewer` component in [`app/page.tsx`](app/page.tsx) works around it by rendering the iframe DPR-times larger and zooming it back down, which fixes the picture and mouse input. In our headless-Chrome tests, touch input inside the iframe on DPR > 1 still didn't reach the browser, so the connect screen has an **Open full screen** link that loads the viewer directly; touch works there. Not tested on a physical iPhone.
-- `observe` can miss bare `<input>`s that have no label or id (ParaBank's Bill Pay form). The agent also scans form fields in the DOM and targets them by CSS selector.
-- The store is a JSON file, and the app has no user accounts (`APP_TOKEN` is a shared secret). Fine for a demo; swap both before anything real.
-
-## Tests
-
-```bash
-npm test            # unit: spend limits, approvals (single use, expiry, daily cap), page cross-check, webhook signatures, embed URL
-npm run test:live   # live e2e against Notte production (needs NOTTE_API_KEY + an LLM key; ~3 min; cleans up)
-npm run typecheck
-```
+- **Boilerplate (Notte):** web app, Notte profiles and sessions, agent loop, trust gate, approvals, smol script, tracing, lessons.
+- **Built today:** `lib/artist/` (Spotify loader, decision rules, Bandcamp scout), `lib/agent/artistOfTheDay.ts` (the chore as one traced run), runtime chores, `scripts/eval-artists.ts`, the spend-limit fixes, tests.

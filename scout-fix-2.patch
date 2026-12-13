@@ -1,0 +1,127 @@
+diff --git a/lib/artist/scout.ts b/lib/artist/scout.ts
+index 64595f2..b4cb4c0 100644
+--- a/lib/artist/scout.ts
++++ b/lib/artist/scout.ts
+@@ -64,13 +64,38 @@ async function readLinks(sessionId: string): Promise<Array<{ href: string; text:
+   }
+ }
+ 
+-async function readPage<T>(sessionId: string, url: string, schema: z.ZodType<T>, instruction: string): Promise<T> {
++/** All visible text of the current page. Unlike the "main content" scrape, it keeps Bandcamp's buy box. */
++async function visibleText(sessionId: string): Promise<string> {
++  const r = await notte().sessions.execute(sessionId, { type: "evaluate_js", code: "document.body.innerText" }).catch(() => undefined);
++  const raw = (r?.data as { markdown?: string } | undefined)?.markdown ?? "";
++  try {
++    const v = JSON.parse(raw);
++    return typeof v === "string" ? v : raw;
++  } catch {
++    return raw;
++  }
++}
++
++/**
++ * Open a page and let the model extract `schema` from it.
++ * mode "main": Notte's main-content scrape (keeps links, drops sidebars); fine for search and artist pages.
++ * mode "full": all visible text; needed for track pages, whose buy box sits outside the main content.
++ */
++async function readPage<T>(sessionId: string, url: string, schema: z.ZodType<T>, instruction: string, mode: "main" | "full" = "main"): Promise<T> {
+   return traced({ name: "scout.read_page", type: "tool" }, async () => {
+-    updateCurrentSpan({ metadata: { url } });
++    updateCurrentSpan({ metadata: { url, mode } });
+     const go = await notte().sessions.execute(sessionId, { type: "goto", url });
+     if (!go.success) throw new Error(`Could not open ${url}: ${go.message}`);
+-    const page = await notte().sessions.scrape(sessionId, { only_main_content: true });
+-    const markdown = String((page as { markdown?: string }).markdown ?? "").slice(0, 16_000);
++    let markdown: string;
++    if (mode === "full") {
++      markdown = (await visibleText(sessionId)).slice(0, 16_000);
++      // Evidence in the trace: the lines the price decision is based on.
++      const buyLines = markdown.split("\n").filter((l) => /buy|name your price|or more|USD|EUR|GBP|€|£|\$/i.test(l)).slice(0, 12);
++      updateCurrentSpan({ metadata: { url, mode, buyLines } });
++    } else {
++      const page = await notte().sessions.scrape(sessionId, { only_main_content: true });
++      markdown = String((page as { markdown?: string }).markdown ?? "").slice(0, 16_000);
++    }
+     const { output } = await generateText({
+       model: model(),
+       output: Output.object({ schema }),
+@@ -160,7 +185,16 @@ export async function scoutArtist(
+ 
+     const reasons: SkipReason[] = [];
+     for (const t of trackLinks.slice(0, MAX_TRACK_PAGES)) {
+-      const info = await readPage(sessionId, t.url, TrackSchema, "This is a Bandcamp track page. How can this single track be bought, and for how much?");
++      const info = await readPage(
++        sessionId,
++        t.url,
++        TrackSchema,
++        `This is a Bandcamp track page. How can this single track be bought, and for how much?
++On Bandcamp a track sold on its own shows "Buy Digital Track" followed by a price, for example "$1.29 USD",
++or "€1 EUR or more" / "name your price" (then the number is the minimum). The currency code or symbol is next to the price.
++If the page only offers the album ("Buy Digital Album") for this track, sellsTrackSeparately is false.`,
++        "full",
++      );
+       const offer: TrackOffer = { title: t.title, url: t.url, ...info, sellsTrackSeparately: isTrackUrl(t.url) && info.sellsTrackSeparately };
+       const d = decideTrack(offer, budgetUsd);
+       log("scout.track", { artist: c.name, track: t.title, url: t.url, budgetUsd }, { offer, decision: d });
+diff --git a/lib/artist/spotify.ts b/lib/artist/spotify.ts
+index b037ce5..ee6b507 100644
+--- a/lib/artist/spotify.ts
++++ b/lib/artist/spotify.ts
+@@ -21,10 +21,16 @@ function readList<T>(file: string, key: string): T[] {
+ }
+ 
+ /** Top artists in rank order, each with the track and album titles I actually play (for the identity check). */
++export type SpotifyStats = { artists: number; tracks: number; artistsWithTitles: number; tracksFile: string; tracksFileFound: boolean };
++export let lastStats: SpotifyStats | undefined;
++
+ export function loadCandidates(): Candidate[] {
+   const artists = readList<SpotifyArtist>("artists_short_term.json", "artists");
+   const tracks = readList<SpotifyTrack>("tracks_short_term.json", "tracks");
+   if (!artists.length) throw new Error(`No artists found in ${path.join(dir(), "artists_short_term.json")}`);
++  const tracksFile = path.join(dir(), "tracks_short_term.json");
++  if (!tracks.length)
++    console.warn(`[spotify] no tracks read from ${tracksFile}: the identity check has no song titles, so same-name artists will be skipped`);
+ 
+   const titles = new Map<string, Set<string>>();
+   for (const t of tracks) {
+@@ -37,7 +43,7 @@ export function loadCandidates(): Candidate[] {
+       titles.set(key, set);
+     }
+   }
+-  return artists
++  const out = artists
+     .filter((a) => a.name)
+     .map((a, i) => ({
+       id: a.id ?? a.name!,
+@@ -46,4 +52,6 @@ export function loadCandidates(): Candidate[] {
+       genres: a.genres ?? [],
+       knownTitles: [...(titles.get(a.id ?? "") ?? titles.get(a.name!) ?? [])],
+     }));
++  lastStats = { artists: out.length, tracks: tracks.length, artistsWithTitles: out.filter((c) => c.knownTitles.length).length, tracksFile, tracksFileFound: fs.existsSync(tracksFile) };
++  return out;
+ }
+diff --git a/scripts/eval-artists.ts b/scripts/eval-artists.ts
+index 48758a9..e32cc2d 100644
+--- a/scripts/eval-artists.ts
++++ b/scripts/eval-artists.ts
+@@ -11,7 +11,7 @@ import fs from "node:fs";
+ import path from "node:path";
+ import { initTracing, observe, updateCurrentSpan, updateCurrentTrace, getCurrentTraceId, flushTraces } from "@/lib/tracing";
+ import { startScoutSession, stopSession } from "@/lib/notte";
+-import { loadCandidates, type Candidate } from "@/lib/artist/spotify";
++import { loadCandidates, lastStats, type Candidate } from "@/lib/artist/spotify";
+ import { scoutArtist, strictIdentity, type ArtistResult } from "@/lib/artist/scout";
+ import { namesMatch, type SkipReason } from "@/lib/artist/decide";
+ 
+@@ -59,9 +59,11 @@ for (const c of cases)
+ if (only.length) cases = cases.filter((c) => only.some((o) => namesMatch(o, c.artist)));
+ 
+ const spotify = loadCandidates();
++console.log(`spotify export: ${lastStats?.artists} artists, ${lastStats?.tracks} tracks, ${lastStats?.artistsWithTitles} artists with song titles for the identity check`);
+ const candidateFor = (name: string): Candidate => {
+   const found = spotify.find((s) => namesMatch(s.name, name));
+   if (!found) console.warn(`  (not in the Spotify export: "${name}", so no known titles for the identity check)`);
++  else if (!found.knownTitles.length) console.warn(`  (no song titles for "${name}" in the tracks export)`);
+   return found ?? { id: `eval:${name}`, name, rank: 0, genres: [], knownTitles: [] };
+ };
+ 
