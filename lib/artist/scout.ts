@@ -7,7 +7,10 @@ import { notte } from "../notte";
 import { observe as traced, updateCurrentSpan } from "../tracing";
 import { read, update, now } from "../store";
 import type { Candidate } from "./spotify";
-import { checkIdentity, decideTrack, namesMatch, titlesMatch, artistReason, type SkipReason, type TrackOffer, type Identity } from "./decide";
+import {
+  checkIdentity, decideTrack, namesMatch, titlesMatch, artistReason, nameOnlyAllowed, releasesFromLinks, isTrackUrl,
+  type SkipReason, type TrackOffer, type Identity, type Release,
+} from "./decide";
 
 export type Pick = {
   artistId: string;
@@ -37,7 +40,6 @@ const ArtistPageSchema = z.object({
   location: z.string().nullable(),
   bio: z.string().nullable().describe("the artist's own short bio, if shown, max 400 characters"),
 });
-const AlbumSchema = z.object({ tracks: z.array(z.object({ title: z.string(), url: z.string().nullable() })) });
 const TrackSchema = z.object({
   isTrackPage: z.boolean(),
   sellsTrackSeparately: z.boolean().describe("true only if THIS single track can be bought on its own (e.g. 'Buy Digital Track')"),
@@ -47,13 +49,53 @@ const TrackSchema = z.object({
   minimumPrice: z.number().nullable().describe("minimum for name-your-price, 0 if none"),
 });
 
-async function readPage<T>(sessionId: string, url: string, schema: z.ZodType<T>, instruction: string): Promise<T> {
+/** Real links on the current page, straight from the DOM. The scraped text doesn't reliably keep them. */
+const LINKS_JS = `(() => [...document.querySelectorAll('a[href*="/album/"], a[href*="/track/"]')]
+  .slice(0, 200).map((a) => ({ href: a.href, text: (a.innerText || a.getAttribute('aria-label') || '').trim().slice(0, 200) })))()`;
+
+async function readLinks(sessionId: string): Promise<Array<{ href: string; text: string }>> {
+  const r = await notte().sessions.execute(sessionId, { type: "evaluate_js", code: LINKS_JS }).catch(() => undefined);
+  const raw = (r?.data as { markdown?: string } | undefined)?.markdown;
+  try {
+    const list = raw ? JSON.parse(raw) : [];
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+}
+
+/** All visible text of the current page. Unlike the "main content" scrape, it keeps Bandcamp's buy box. */
+async function visibleText(sessionId: string): Promise<string> {
+  const r = await notte().sessions.execute(sessionId, { type: "evaluate_js", code: "document.body.innerText" }).catch(() => undefined);
+  const raw = (r?.data as { markdown?: string } | undefined)?.markdown ?? "";
+  try {
+    const v = JSON.parse(raw);
+    return typeof v === "string" ? v : raw;
+  } catch {
+    return raw;
+  }
+}
+
+/**
+ * Open a page and let the model extract `schema` from it.
+ * mode "main": Notte's main-content scrape (keeps links, drops sidebars); fine for search and artist pages.
+ * mode "full": all visible text; needed for track pages, whose buy box sits outside the main content.
+ */
+async function readPage<T>(sessionId: string, url: string, schema: z.ZodType<T>, instruction: string, mode: "main" | "full" = "main"): Promise<T> {
   return traced({ name: "scout.read_page", type: "tool" }, async () => {
-    updateCurrentSpan({ metadata: { url } });
+    updateCurrentSpan({ metadata: { url, mode } });
     const go = await notte().sessions.execute(sessionId, { type: "goto", url });
     if (!go.success) throw new Error(`Could not open ${url}: ${go.message}`);
-    const page = await notte().sessions.scrape(sessionId, { only_main_content: true });
-    const markdown = String((page as { markdown?: string }).markdown ?? "").slice(0, 16_000);
+    let markdown: string;
+    if (mode === "full") {
+      markdown = (await visibleText(sessionId)).slice(0, 16_000);
+      // Evidence in the trace: the lines the price decision is based on.
+      const buyLines = markdown.split("\n").filter((l) => /buy|name your price|or more|USD|EUR|GBP|€|£|\$/i.test(l)).slice(0, 12);
+      updateCurrentSpan({ metadata: { url, mode, buyLines } });
+    } else {
+      const page = await notte().sessions.scrape(sessionId, { only_main_content: true });
+      markdown = String((page as { markdown?: string }).markdown ?? "").slice(0, 16_000);
+    }
     const { output } = await generateText({
       model: model(),
       output: Output.object({ schema }),
@@ -72,8 +114,17 @@ const abs = (u: string, base: string) => {
 };
 
 /** Scout one artist. Returns a pick or the reason to skip. Cached per Spotify artist id. */
-export async function scoutArtist(sessionId: string, c: Candidate, budgetUsd: number, log: (tool: string, input: unknown, output: unknown) => void): Promise<ArtistResult> {
-  const cached = read().scoutCache?.[c.id]?.result as ArtistResult | undefined;
+export type ScoutOptions = { useCache?: boolean; saveCache?: boolean };
+
+export async function scoutArtist(
+  sessionId: string,
+  c: Candidate,
+  budgetUsd: number,
+  log: (tool: string, input: unknown, output: unknown) => void,
+  opts: ScoutOptions = {},
+): Promise<ArtistResult> {
+  const { useCache = true, saveCache = true } = opts;
+  const cached = useCache ? (read().scoutCache?.[c.id]?.result as ArtistResult | undefined) : undefined;
   // Budget-dependent results are re-decided; everything else (not on Bandcamp, wrong band) is reused.
   if (cached && cached.reason && !["over budget", "error"].includes(cached.reason)) {
     log("scout.cache", { artist: c.name }, cached);
@@ -91,44 +142,60 @@ export async function scoutArtist(sessionId: string, c: Candidate, budgetUsd: nu
     // 1. Is there an artist with this exact name on Bandcamp?
     const search = await readPage(sessionId, `https://bandcamp.com/search?q=${encodeURIComponent(c.name)}&item_type=b`, SearchSchema,
       "This is a Bandcamp search results page. List the ARTIST results.");
-    const matches = search.results.filter((r) => namesMatch(r.name, c.name)).slice(0, 2);
-    log("scout.search", { artist: c.name }, { results: search.results.map((r) => r.name), matches: matches.map((m) => m.url) });
+    const exact = search.results.filter((r) => namesMatch(r.name, c.name));
+    const matches = exact.slice(0, 2);
+    log("scout.search", { artist: c.name }, { results: search.results.map((r) => r.name), matches: exact.map((m) => m.url) });
     if (!matches.length) return { ...base, reason: "not on Bandcamp" };
+    if (!nameOnlyAllowed(exact.length, c.knownTitles))
+      return { ...base, reason: "unsure it's the same band", detail: `${exact.length} Bandcamp artists are named "${c.name}" and none of my Spotify titles tell them apart` };
 
     // 2. Same band? Check its releases against the titles I actually play on Spotify.
-    let confirmed: { url: string; page: z.infer<typeof ArtistPageSchema>; identity: Identity } | undefined;
+    let confirmed: { url: string; page: z.infer<typeof ArtistPageSchema>; releases: Release[]; identity: Identity } | undefined;
     for (const m of matches) {
       const home = new URL(abs(m.url, "https://bandcamp.com")).origin;
       const page = await readPage(sessionId, `${home}/music`, ArtistPageSchema, "This is a Bandcamp artist's page. List their releases, location and short bio.");
-      const identity = checkIdentity(c.knownTitles, page.releases.map((r) => r.title), strictIdentity());
-      log("scout.identity", { artist: c.name, url: home }, { identity, releases: page.releases.length });
+      // Real links from the DOM; the model's URLs are only a fallback, and never the page's own address.
+      let releases = releasesFromLinks(await readLinks(sessionId), home);
+      if (!releases.length) releases = releasesFromLinks(page.releases.map((r) => ({ href: r.url, text: r.title })), home);
+      const titles = [...releases.map((r) => r.title), ...page.releases.map((r) => r.title)];
+      const identity = checkIdentity(c.knownTitles, titles, strictIdentity());
+      log("scout.identity", { artist: c.name, url: home }, { identity, releases: releases.length, sample: releases.slice(0, 5) });
       if (identity !== "not confirmed") {
-        confirmed = { url: home, page, identity };
+        confirmed = { url: home, page, releases, identity };
         break;
       }
     }
     if (!confirmed) return { ...base, reason: "unsure it's the same band" };
 
     // 3. Find a single track I can buy within today's budget. Prefer songs I actually listen to.
-    const { page, url: home } = confirmed;
-    const releases = page.releases.map((r) => ({ ...r, url: abs(r.url, home) }));
+    const { page, url: home, releases } = confirmed;
     const known = (t: string) => c.knownTitles.some((k) => titlesMatch(k, t));
-    let trackLinks = releases.filter((r) => r.kind === "track").sort((a, b) => Number(known(b.title)) - Number(known(a.title)));
+    let trackLinks: Release[] = releases.filter((r) => r.kind === "track").sort((a, b) => Number(known(b.title)) - Number(known(a.title)));
     if (!trackLinks.length) {
       const album = releases.find((r) => r.kind === "album" && known(r.title)) ?? releases.find((r) => r.kind === "album");
-      if (!album) return { ...base, reason: "album only" };
-      const al = await readPage(sessionId, album.url, AlbumSchema, "This is a Bandcamp album page. List its tracks with the link to each track page.");
-      trackLinks = al.tracks
-        .filter((t) => t.url)
-        .map((t) => ({ title: t.title, url: abs(t.url!, home), kind: "track" as const }))
+      if (!album) return { ...base, reason: "no track pages found" };
+      const go = await notte().sessions.execute(sessionId, { type: "goto", url: album.url });
+      if (!go.success) throw new Error(`Could not open ${album.url}: ${go.message}`);
+      trackLinks = releasesFromLinks(await readLinks(sessionId), home)
+        .filter((r) => r.kind === "track")
         .sort((a, b) => Number(known(b.title)) - Number(known(a.title)));
-      if (!trackLinks.length) return { ...base, reason: "album only" };
+      log("scout.album", { artist: c.name, album: album.url }, { tracks: trackLinks.length, sample: trackLinks.slice(0, 5) });
+      if (!trackLinks.length) return { ...base, reason: "no track pages found" };
     }
 
     const reasons: SkipReason[] = [];
     for (const t of trackLinks.slice(0, MAX_TRACK_PAGES)) {
-      const info = await readPage(sessionId, t.url, TrackSchema, "This is a Bandcamp track page. How can this single track be bought, and for how much?");
-      const offer: TrackOffer = { title: t.title, url: t.url, ...info, sellsTrackSeparately: info.isTrackPage && info.sellsTrackSeparately };
+      const info = await readPage(
+        sessionId,
+        t.url,
+        TrackSchema,
+        `This is a Bandcamp track page. How can this single track be bought, and for how much?
+On Bandcamp a track sold on its own shows "Buy Digital Track" followed by a price, for example "$1.29 USD",
+or "€1 EUR or more" / "name your price" (then the number is the minimum). The currency code or symbol is next to the price.
+If the page only offers the album ("Buy Digital Album") for this track, sellsTrackSeparately is false.`,
+        "full",
+      );
+      const offer: TrackOffer = { title: t.title, url: t.url, ...info, sellsTrackSeparately: isTrackUrl(t.url) && info.sellsTrackSeparately };
       const d = decideTrack(offer, budgetUsd);
       log("scout.track", { artist: c.name, track: t.title, url: t.url, budgetUsd }, { offer, decision: d });
       if (d.pick) {
@@ -146,9 +213,10 @@ export async function scoutArtist(sessionId: string, c: Candidate, budgetUsd: nu
     return { ...base, reason: artistReason(reasons) };
   }).catch((e): ArtistResult => ({ artist: c.name, artistId: c.id, reason: "error", detail: e instanceof Error ? e.message : String(e) }));
 
-  update((db) => {
-    db.scoutCache ??= {};
-    db.scoutCache[c.id] = { at: now(), result };
-  });
+  if (saveCache)
+    update((db) => {
+      db.scoutCache ??= {};
+      db.scoutCache[c.id] = { at: now(), result };
+    });
   return result;
 }

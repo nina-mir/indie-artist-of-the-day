@@ -21,10 +21,16 @@ function readList<T>(file: string, key: string): T[] {
 }
 
 /** Top artists in rank order, each with the track and album titles I actually play (for the identity check). */
+export type SpotifyStats = { artists: number; tracks: number; artistsWithTitles: number; tracksFile: string; tracksFileFound: boolean };
+export let lastStats: SpotifyStats | undefined;
+
 export function loadCandidates(): Candidate[] {
   const artists = readList<SpotifyArtist>("artists_short_term.json", "artists");
   const tracks = readList<SpotifyTrack>("tracks_short_term.json", "tracks");
   if (!artists.length) throw new Error(`No artists found in ${path.join(dir(), "artists_short_term.json")}`);
+  const tracksFile = path.join(dir(), "tracks_short_term.json");
+  if (!tracks.length)
+    console.warn(`[spotify] no tracks read from ${tracksFile}: the identity check has no song titles, so same-name artists will be skipped`);
 
   const titles = new Map<string, Set<string>>();
   for (const t of tracks) {
@@ -37,7 +43,7 @@ export function loadCandidates(): Candidate[] {
       titles.set(key, set);
     }
   }
-  return artists
+  const out = artists
     .filter((a) => a.name)
     .map((a, i) => ({
       id: a.id ?? a.name!,
@@ -46,4 +52,6 @@ export function loadCandidates(): Candidate[] {
       genres: a.genres ?? [],
       knownTitles: [...(titles.get(a.id ?? "") ?? titles.get(a.name!) ?? [])],
     }));
+  lastStats = { artists: out.length, tracks: tracks.length, artistsWithTitles: out.filter((c) => c.knownTitles.length).length, tracksFile, tracksFileFound: fs.existsSync(tracksFile) };
+  return out;
 }

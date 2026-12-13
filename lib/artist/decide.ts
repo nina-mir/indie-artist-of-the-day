@@ -7,6 +7,8 @@ export type SkipReason =
   | "album only"
   | "not priced in USD"
   | "over budget"
+  | "no track pages found"
+  | "price unreadable"
   | "no budget left today"
   | "already paid"
   | "error";
@@ -91,7 +93,7 @@ export function decideTrack(offer: TrackOffer, budgetUsd: number): TrackDecision
     amount = Number(offer.price);
   }
   // A price we couldn't read is never guessed.
-  if (amount === undefined || !(amount > 0)) return { pick: false, reason: "album only" };
+  if (amount === undefined || !(amount > 0)) return { pick: false, reason: "price unreadable" };
   if (!currency) return { pick: false, reason: "not priced in USD" };
   if (amount > budgetUsd + 1e-9) return { pick: false, reason: "over budget" };
   return { pick: true, amountUsd: Math.round(amount * 100) / 100 };
@@ -99,7 +101,7 @@ export function decideTrack(offer: TrackOffer, budgetUsd: number): TrackDecision
 
 /** When no track of an artist fits, report the most useful reason (over budget beats album only, etc). */
 export function artistReason(reasons: SkipReason[]): SkipReason {
-  const order: SkipReason[] = ["over budget", "not priced in USD", "album only", "error"];
+  const order: SkipReason[] = ["over budget", "not priced in USD", "album only", "price unreadable", "no track pages found", "error"];
   return order.find((r) => reasons.includes(r)) ?? "album only";
 }
 
@@ -120,3 +122,43 @@ export function summarize(
   const head = `Checked ${checked} artist${checked === 1 ? "" : "s"}${parts.length ? `: ${parts.join(", ")}` : ""}.`;
   return pick ? `${head} Picked ${pick.artist}, "${pick.track}", $${pick.amountUsd.toFixed(2)}.` : `${head} No artist fits today's budget, so nothing was paid.`;
 }
+
+/**
+ * A name-only match (none of my Spotify titles to compare) is only trusted when Bandcamp has exactly ONE artist
+ * with that name. Two "La Femme"s and no titles to tell them apart -> don't guess.
+ */
+export function nameOnlyAllowed(exactNameMatches: number, knownTitles: string[]): boolean {
+  return knownTitles.length > 0 || exactNameMatches === 1;
+}
+
+export const isTrackUrl = (u: string) => /\/track\/[^/?#]+/.test(u);
+export const isAlbumUrl = (u: string) => /\/album\/[^/?#]+/.test(u);
+
+export type Release = { title: string; url: string; kind: "album" | "track" };
+
+/**
+ * Releases from the real links on a Bandcamp page (read from the DOM, not from the model):
+ * same site only, /album/ or /track/ links, de-duplicated, title = first line of the link text (or the URL slug).
+ */
+export function releasesFromLinks(links: Array<{ href: string; text: string }>, origin: string): Release[] {
+  const seen = new Set<string>();
+  const out: Release[] = [];
+  for (const l of links) {
+    let url: URL;
+    try {
+      url = new URL(l.href, origin);
+    } catch {
+      continue;
+    }
+    if (url.origin !== new URL(origin).origin) continue;
+    const href = `${url.origin}${url.pathname}`;
+    const kind = isTrackUrl(href) ? "track" : isAlbumUrl(href) ? "album" : undefined;
+    if (!kind || seen.has(href)) continue;
+    seen.add(href);
+    const slug = decodeURIComponent(url.pathname.split("/").pop() ?? "").replace(/-/g, " ");
+    const title = (l.text ?? "").split("\n").map((t) => t.trim()).find(Boolean) ?? slug;
+    out.push({ title, url: href, kind });
+  }
+  return out;
+}
+

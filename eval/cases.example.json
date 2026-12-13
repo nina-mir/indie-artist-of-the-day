@@ -1,0 +1,29 @@
+[
+  {
+    "artist": "Hot Chip",
+    "expected": "pick",
+    "bandcampUrl": "https://hotchip.bandcamp.com",
+    "track": "Losing My Head (Superpitcher Dub)",
+    "pricing": "name your price",
+    "priceUsd": 1.29,
+    "note": "minimum $1.29, USD"
+  },
+  {
+    "artist": "Some Band",
+    "expected": "album only",
+    "bandcampUrl": "https://someband.bandcamp.com",
+    "note": "every track page only offers 'Buy Digital Album'"
+  },
+  {
+    "artist": "Famous Pop Star",
+    "expected": "not on Bandcamp",
+    "bandcampUrl": null,
+    "note": "search finds no artist with this name"
+  },
+  {
+    "artist": "Common Name",
+    "expected": "unsure it's the same band",
+    "bandcampUrl": null,
+    "note": "Bandcamp's 'Common Name' is a different band"
+  }
+]

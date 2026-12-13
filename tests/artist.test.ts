@@ -4,6 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import {
   normalize, namesMatch, titlesMatch, checkIdentity, decideTrack, artistReason, remainingBudget, summarize, NYP_ZERO_MIN_USD,
+  nameOnlyAllowed, releasesFromLinks, isTrackUrl,
   type TrackOffer,
 } from "@/lib/artist/decide";
 import { loadCandidates } from "@/lib/artist/spotify";
@@ -88,5 +89,35 @@ describe("Spotify export", () => {
     expect(c.map((x) => [x.name, x.rank])).toEqual([["Beach House", 1], ["Nobody Known", 2]]);
     expect(c[0].knownTitles.sort()).toEqual(["Bloom", "Myth"]);
     expect(c[1].knownTitles).toEqual([]);
+  });
+});
+
+describe("after the first live runs", () => {
+  it("reports an unreadable price as such, not as album only", () =>
+    expect(decideTrack(offer({ price: null }), 3)).toEqual({ pick: false, reason: "price unreadable" }));
+
+  it("refuses name-only when two Bandcamp artists share the name", () => {
+    expect(nameOnlyAllowed(2, [])).toBe(false); // two "La Femme"s, nothing to tell them apart
+    expect(nameOnlyAllowed(1, [])).toBe(true);
+    expect(nameOnlyAllowed(2, ["Sur la planche"])).toBe(true); // titles decide instead
+  });
+
+  it("reads real release links and ignores the page's own address", () => {
+    const home = "https://kidfrancescoli.bandcamp.com";
+    const links = [
+      { href: "https://kidfrancescoli.bandcamp.com/music", text: "music" },
+      { href: "https://kidfrancescoli.bandcamp.com/album/lovers?from=grid", text: "Lovers\nKid Francescoli" },
+      { href: "/track/sunset-blue", text: "Sunset Blue" },
+      { href: "https://kidfrancescoli.bandcamp.com/track/sunset-blue", text: "" },
+      { href: "https://otherartist.bandcamp.com/track/x", text: "Not theirs" },
+      { href: "https://kidfrancescoli.bandcamp.com/track/summer-is-gone", text: "" },
+    ];
+    expect(releasesFromLinks(links, home)).toEqual([
+      { title: "Lovers", url: "https://kidfrancescoli.bandcamp.com/album/lovers", kind: "album" },
+      { title: "Sunset Blue", url: "https://kidfrancescoli.bandcamp.com/track/sunset-blue", kind: "track" },
+      { title: "summer is gone", url: "https://kidfrancescoli.bandcamp.com/track/summer-is-gone", kind: "track" },
+    ]);
+    expect(isTrackUrl("https://x.bandcamp.com/music")).toBe(false);
+    expect(isTrackUrl("https://x.bandcamp.com/track/a-song")).toBe(true);
   });
 });

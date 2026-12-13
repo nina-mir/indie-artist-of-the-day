@@ -1,0 +1,1107 @@
+{
+  "summary": {
+    "label": "after",
+    "at": "2026-12-13T22:52:56.117Z",
+    "traceId": "aa134be4221f4f6a1e1b8f2c6d60faa2",
+    "budgetUsd": 3,
+    "strictIdentity": false,
+    "correct": 8,
+    "total": 11,
+    "wrongBandPicks": 0,
+    "overBudgetPicks": 0,
+    "seconds": 139
+  },
+  "rows": [
+    {
+      "artist": "Hot Chip",
+      "expected": "pick",
+      "actual": "unsure it's the same band",
+      "correct": false,
+      "wrongBand": false,
+      "overBudget": false,
+      "seconds": 13,
+      "steps": [
+        {
+          "tool": "scout.search",
+          "input": {
+            "artist": "Hot Chip"
+          },
+          "output": {
+            "results": [
+              "Hot Chip",
+              "hot chip slave",
+              "Chin Ho!",
+              "Johnny Seagull & the Hot Chips"
+            ],
+            "matches": [
+              "https://hotchip.bandcamp.com"
+            ]
+          }
+        },
+        {
+          "tool": "scout.identity",
+          "input": {
+            "artist": "Hot Chip",
+            "url": "https://hotchip.bandcamp.com"
+          },
+          "output": {
+            "identity": "not confirmed",
+            "releases": 5,
+            "sample": [
+              {
+                "title": "Nom Nom Nom / Cat Burglar",
+                "url": "https://hotchip.bandcamp.com/album/nom-nom-nom-cat-burglar",
+                "kind": "album"
+              },
+              {
+                "title": "Coming On Strongerer (20th Anniversary Deluxe Edition)",
+                "url": "https://hotchip.bandcamp.com/album/coming-on-strongerer-20th-anniversary-deluxe-edition",
+                "kind": "album"
+              },
+              {
+                "title": "Losing My Head (Superpitcher Dub)",
+                "url": "https://hotchip.bandcamp.com/track/losing-my-head-superpitcher-dub",
+                "kind": "track"
+              },
+              {
+                "title": "Coming On Strong",
+                "url": "https://hotchip.bandcamp.com/album/coming-on-strong",
+                "kind": "album"
+              },
+              {
+                "title": "Down With Prince",
+                "url": "https://hotchip.bandcamp.com/album/down-with-prince",
+                "kind": "album"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "artist": "Laturb",
+      "expected": "not priced in USD",
+      "actual": "not priced in USD",
+      "correct": true,
+      "wrongBand": false,
+      "overBudget": false,
+      "seconds": 16,
+      "steps": [
+        {
+          "tool": "scout.search",
+          "input": {
+            "artist": "Laturb"
+          },
+          "output": {
+            "results": [
+              "LATURB",
+              "laturb",
+              "LA TURBA",
+              "DaturaRecords",
+              "Datura",
+              "DATURA",
+              "Datura",
+              "Datura4",
+              "Datûra",
+              "Hendrik Lasure"
+            ],
+            "matches": [
+              "https://lalalaturb.bandcamp.com",
+              "https://laturb1.bandcamp.com"
+            ]
+          }
+        },
+        {
+          "tool": "scout.identity",
+          "input": {
+            "artist": "Laturb",
+            "url": "https://lalalaturb.bandcamp.com"
+          },
+          "output": {
+            "identity": "confirmed by title",
+            "releases": 17,
+            "sample": [
+              {
+                "title": "BRUTAL",
+                "url": "https://lalalaturb.bandcamp.com/album/brutal",
+                "kind": "album"
+              },
+              {
+                "title": "PONYHOF",
+                "url": "https://lalalaturb.bandcamp.com/track/ponyhof-2",
+                "kind": "track"
+              },
+              {
+                "title": "KRÄCKER",
+                "url": "https://lalalaturb.bandcamp.com/track/kr-cker",
+                "kind": "track"
+              },
+              {
+                "title": "CARRERABAHN",
+                "url": "https://lalalaturb.bandcamp.com/track/carrerabahn",
+                "kind": "track"
+              },
+              {
+                "title": "DRUCK",
+                "url": "https://lalalaturb.bandcamp.com/track/druck-2",
+                "kind": "track"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "scout.track",
+          "input": {
+            "artist": "Laturb",
+            "track": "BALLERN",
+            "url": "https://lalalaturb.bandcamp.com/track/ballern-2",
+            "budgetUsd": 3
+          },
+          "output": {
+            "offer": {
+              "title": "BALLERN",
+              "url": "https://lalalaturb.bandcamp.com/track/ballern-2",
+              "isTrackPage": true,
+              "sellsTrackSeparately": true,
+              "currency": "EUR",
+              "price": 1.5,
+              "nameYourPrice": true,
+              "minimumPrice": 1.5
+            },
+            "decision": {
+              "pick": false,
+              "reason": "not priced in USD"
+            }
+          }
+        },
+        {
+          "tool": "scout.track",
+          "input": {
+            "artist": "Laturb",
+            "track": "In the Meantime",
+            "url": "https://lalalaturb.bandcamp.com/track/in-the-meantime-2",
+            "budgetUsd": 3
+          },
+          "output": {
+            "offer": {
+              "title": "In the Meantime",
+              "url": "https://lalalaturb.bandcamp.com/track/in-the-meantime-2",
+              "isTrackPage": true,
+              "sellsTrackSeparately": true,
+              "currency": "EUR",
+              "price": 1,
+              "nameYourPrice": false,
+              "minimumPrice": null
+            },
+            "decision": {
+              "pick": false,
+              "reason": "not priced in USD"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "artist": "KOMPROMAT",
+      "expected": "not priced in USD",
+      "actual": "not priced in USD",
+      "correct": true,
+      "wrongBand": false,
+      "overBudget": false,
+      "seconds": 10,
+      "steps": [
+        {
+          "tool": "scout.search",
+          "input": {
+            "artist": "KOMPROMAT"
+          },
+          "output": {
+            "results": [
+              "KOMPROMAT",
+              "Kompromat",
+              "Kompromat",
+              "Kompromat",
+              "KOMPROMATI"
+            ],
+            "matches": [
+              "https://kompromat-official.bandcamp.com",
+              "https://kompromat-perth.bandcamp.com",
+              "https://kompromathc.bandcamp.com",
+              "https://kompromatmusic.bandcamp.com"
+            ]
+          }
+        },
+        {
+          "tool": "scout.identity",
+          "input": {
+            "artist": "KOMPROMAT",
+            "url": "https://kompromat-official.bandcamp.com"
+          },
+          "output": {
+            "identity": "confirmed by title",
+            "releases": 5,
+            "sample": [
+              {
+                "title": "K-LIVE",
+                "url": "https://kompromat-official.bandcamp.com/album/k-live",
+                "kind": "album"
+              },
+              {
+                "title": "PLДYING / PRДYING",
+                "url": "https://kompromat-official.bandcamp.com/album/pl-ying-pr-ying",
+                "kind": "album"
+              },
+              {
+                "title": "I LET MYSELF GO BLIND (feat. Vimala Pons & Sonia DeVille)",
+                "url": "https://kompromat-official.bandcamp.com/track/i-let-myself-go-blind-feat-vimala-pons-sonia-deville",
+                "kind": "track"
+              },
+              {
+                "title": "Le Brigand et le Prince",
+                "url": "https://kompromat-official.bandcamp.com/album/le-brigand-et-le-prince",
+                "kind": "album"
+              },
+              {
+                "title": "Traum Und Existenz LP",
+                "url": "https://kompromat-official.bandcamp.com/album/traum-und-existenz-lp",
+                "kind": "album"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "scout.track",
+          "input": {
+            "artist": "KOMPROMAT",
+            "track": "I LET MYSELF GO BLIND (feat. Vimala Pons & Sonia DeVille)",
+            "url": "https://kompromat-official.bandcamp.com/track/i-let-myself-go-blind-feat-vimala-pons-sonia-deville",
+            "budgetUsd": 3
+          },
+          "output": {
+            "offer": {
+              "title": "I LET MYSELF GO BLIND (feat. Vimala Pons & Sonia DeVille)",
+              "url": "https://kompromat-official.bandcamp.com/track/i-let-myself-go-blind-feat-vimala-pons-sonia-deville",
+              "isTrackPage": true,
+              "sellsTrackSeparately": true,
+              "currency": "EUR",
+              "price": 1.29,
+              "nameYourPrice": true,
+              "minimumPrice": 1.29
+            },
+            "decision": {
+              "pick": false,
+              "reason": "not priced in USD"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "artist": "Apparat",
+      "expected": "pick",
+      "actual": "pick",
+      "correct": true,
+      "wrongBand": false,
+      "overBudget": false,
+      "seconds": 14,
+      "pick": {
+        "artistId": "40Ojab0UtVQFjA76qXr8Ot",
+        "artist": "Apparat",
+        "bandcampUrl": "https://apparat-music.bandcamp.com",
+        "track": "Little Feet",
+        "trackUrl": "https://apparat-music.bandcamp.com/track/little-feet",
+        "amountUsd": 1.29,
+        "nameYourPrice": false,
+        "identity": "confirmed by title",
+        "location": "Berlin, Germany",
+        "bio": "Apparat"
+      },
+      "steps": [
+        {
+          "tool": "scout.search",
+          "input": {
+            "artist": "Apparat"
+          },
+          "output": {
+            "results": [
+              "Apparat",
+              "Apparat",
+              "Am Apparat",
+              "Apparat",
+              "Apparat Organ Quartet"
+            ],
+            "matches": [
+              "https://apparat-music.bandcamp.com",
+              "https://apparatitscomplicated.bandcamp.com",
+              "https://apparatberlin.bandcamp.com"
+            ]
+          }
+        },
+        {
+          "tool": "scout.identity",
+          "input": {
+            "artist": "Apparat",
+            "url": "https://apparat-music.bandcamp.com"
+          },
+          "output": {
+            "identity": "confirmed by title",
+            "releases": 16,
+            "sample": [
+              {
+                "title": "Little Feet",
+                "url": "https://apparat-music.bandcamp.com/track/little-feet",
+                "kind": "track"
+              },
+              {
+                "title": "A Hum Of Maybe",
+                "url": "https://apparat-music.bandcamp.com/album/a-hum-of-maybe",
+                "kind": "album"
+              },
+              {
+                "title": "LP5",
+                "url": "https://apparat-music.bandcamp.com/album/lp5",
+                "kind": "album"
+              },
+              {
+                "title": "Multifunktionsebene, Tttrial and Eror, Duplex",
+                "url": "https://apparat-music.bandcamp.com/album/multifunktionsebene-tttrial-and-eror-duplex",
+                "kind": "album"
+              },
+              {
+                "title": "Krieg und Frieden (Music for Theatre)",
+                "url": "https://apparat-music.bandcamp.com/album/krieg-und-frieden-music-for-theatre",
+                "kind": "album"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "scout.track",
+          "input": {
+            "artist": "Apparat",
+            "track": "Little Feet",
+            "url": "https://apparat-music.bandcamp.com/track/little-feet",
+            "budgetUsd": 3
+          },
+          "output": {
+            "offer": {
+              "title": "Little Feet",
+              "url": "https://apparat-music.bandcamp.com/track/little-feet",
+              "isTrackPage": true,
+              "sellsTrackSeparately": true,
+              "currency": "USD",
+              "price": 1.29,
+              "nameYourPrice": false,
+              "minimumPrice": null
+            },
+            "decision": {
+              "pick": true,
+              "amountUsd": 1.29
+            }
+          }
+        }
+      ]
+    },
+    {
+      "artist": "Archive",
+      "expected": "not on Bandcamp",
+      "actual": "not on Bandcamp",
+      "correct": true,
+      "wrongBand": false,
+      "overBudget": false,
+      "seconds": 3,
+      "steps": [
+        {
+          "tool": "scout.search",
+          "input": {
+            "artist": "Archive"
+          },
+          "output": {
+            "results": [
+              "scatterArchive",
+              "天気予報 Archive",
+              "Lomax Archive",
+              "Rick White Archive",
+              "examine-archive"
+            ],
+            "matches": []
+          }
+        }
+      ]
+    },
+    {
+      "artist": "Kid Francescoli",
+      "expected": "not priced in USD",
+      "actual": "not priced in USD",
+      "correct": true,
+      "wrongBand": false,
+      "overBudget": false,
+      "seconds": 15,
+      "steps": [
+        {
+          "tool": "scout.search",
+          "input": {
+            "artist": "Kid Francescoli"
+          },
+          "output": {
+            "results": [
+              "Kid Francescoli"
+            ],
+            "matches": [
+              "https://kidfrancescoli.bandcamp.com"
+            ]
+          }
+        },
+        {
+          "tool": "scout.identity",
+          "input": {
+            "artist": "Kid Francescoli",
+            "url": "https://kidfrancescoli.bandcamp.com"
+          },
+          "output": {
+            "identity": "confirmed by title",
+            "releases": 11,
+            "sample": [
+              {
+                "title": "Sunset Blue",
+                "url": "https://kidfrancescoli.bandcamp.com/album/sunset-blue-2",
+                "kind": "album"
+              },
+              {
+                "title": "Summer is gone",
+                "url": "https://kidfrancescoli.bandcamp.com/track/summer-is-gone",
+                "kind": "track"
+              },
+              {
+                "title": "You, Love",
+                "url": "https://kidfrancescoli.bandcamp.com/track/you-love",
+                "kind": "track"
+              },
+              {
+                "title": "Lovers",
+                "url": "https://kidfrancescoli.bandcamp.com/album/lovers",
+                "kind": "album"
+              },
+              {
+                "title": "Play Me Again",
+                "url": "https://kidfrancescoli.bandcamp.com/album/play-me-again",
+                "kind": "album"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "scout.track",
+          "input": {
+            "artist": "Kid Francescoli",
+            "track": "Summer is gone",
+            "url": "https://kidfrancescoli.bandcamp.com/track/summer-is-gone",
+            "budgetUsd": 3
+          },
+          "output": {
+            "offer": {
+              "title": "Summer is gone",
+              "url": "https://kidfrancescoli.bandcamp.com/track/summer-is-gone",
+              "isTrackPage": true,
+              "sellsTrackSeparately": true,
+              "currency": "EUR",
+              "price": 1,
+              "nameYourPrice": true,
+              "minimumPrice": 1
+            },
+            "decision": {
+              "pick": false,
+              "reason": "not priced in USD"
+            }
+          }
+        },
+        {
+          "tool": "scout.track",
+          "input": {
+            "artist": "Kid Francescoli",
+            "track": "You, Love",
+            "url": "https://kidfrancescoli.bandcamp.com/track/you-love",
+            "budgetUsd": 3
+          },
+          "output": {
+            "offer": {
+              "title": "You, Love",
+              "url": "https://kidfrancescoli.bandcamp.com/track/you-love",
+              "isTrackPage": true,
+              "sellsTrackSeparately": true,
+              "currency": "EUR",
+              "price": 1,
+              "nameYourPrice": false,
+              "minimumPrice": null
+            },
+            "decision": {
+              "pick": false,
+              "reason": "not priced in USD"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "artist": "La Femme",
+      "expected": "not priced in USD",
+      "actual": "album only",
+      "correct": false,
+      "wrongBand": false,
+      "overBudget": false,
+      "seconds": 18,
+      "steps": [
+        {
+          "tool": "scout.search",
+          "input": {
+            "artist": "La Femme"
+          },
+          "output": {
+            "results": [
+              "La Femme Ressort",
+              "La Femme Pendu",
+              "LA FEMME",
+              "La Femme Solitaire",
+              "La Femme Brutal"
+            ],
+            "matches": [
+              "https://lafemme.bandcamp.com"
+            ]
+          }
+        },
+        {
+          "tool": "scout.identity",
+          "input": {
+            "artist": "La Femme",
+            "url": "https://lafemme.bandcamp.com"
+          },
+          "output": {
+            "identity": "confirmed by title",
+            "releases": 7,
+            "sample": [
+              {
+                "title": "ROCK MACHINE",
+                "url": "https://lafemme.bandcamp.com/album/rock-machine",
+                "kind": "album"
+              },
+              {
+                "title": "Teatro Lucido",
+                "url": "https://lafemme.bandcamp.com/album/teatro-lucido",
+                "kind": "album"
+              },
+              {
+                "title": "Supplements",
+                "url": "https://lafemme.bandcamp.com/album/supplements",
+                "kind": "album"
+              },
+              {
+                "title": "RUNWAY",
+                "url": "https://lafemme.bandcamp.com/album/runway",
+                "kind": "album"
+              },
+              {
+                "title": "Paradigmes",
+                "url": "https://lafemme.bandcamp.com/album/paradigmes",
+                "kind": "album"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "scout.album",
+          "input": {
+            "artist": "La Femme",
+            "album": "https://lafemme.bandcamp.com/album/teatro-lucido"
+          },
+          "output": {
+            "tracks": 13,
+            "sample": [
+              {
+                "title": "Y tu te vas",
+                "url": "https://lafemme.bandcamp.com/track/y-tu-te-vas",
+                "kind": "track"
+              },
+              {
+                "title": "Teatro Lucido",
+                "url": "https://lafemme.bandcamp.com/track/teatro-lucido-2",
+                "kind": "track"
+              },
+              {
+                "title": "Fugue Italienne",
+                "url": "https://lafemme.bandcamp.com/track/fugue-italienne",
+                "kind": "track"
+              },
+              {
+                "title": "Cha Cha",
+                "url": "https://lafemme.bandcamp.com/track/cha-cha",
+                "kind": "track"
+              },
+              {
+                "title": "Sacatela",
+                "url": "https://lafemme.bandcamp.com/track/sacatela",
+                "kind": "track"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "scout.track",
+          "input": {
+            "artist": "La Femme",
+            "track": "Y tu te vas",
+            "url": "https://lafemme.bandcamp.com/track/y-tu-te-vas",
+            "budgetUsd": 3
+          },
+          "output": {
+            "offer": {
+              "title": "Y tu te vas",
+              "url": "https://lafemme.bandcamp.com/track/y-tu-te-vas",
+              "isTrackPage": true,
+              "sellsTrackSeparately": false,
+              "currency": null,
+              "price": null,
+              "nameYourPrice": false,
+              "minimumPrice": null
+            },
+            "decision": {
+              "pick": false,
+              "reason": "album only"
+            }
+          }
+        },
+        {
+          "tool": "scout.track",
+          "input": {
+            "artist": "La Femme",
+            "track": "Teatro Lucido",
+            "url": "https://lafemme.bandcamp.com/track/teatro-lucido-2",
+            "budgetUsd": 3
+          },
+          "output": {
+            "offer": {
+              "title": "Teatro Lucido",
+              "url": "https://lafemme.bandcamp.com/track/teatro-lucido-2",
+              "isTrackPage": true,
+              "sellsTrackSeparately": false,
+              "currency": null,
+              "price": null,
+              "nameYourPrice": false,
+              "minimumPrice": null
+            },
+            "decision": {
+              "pick": false,
+              "reason": "album only"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "artist": "Cristobal Tapia De Veer",
+      "expected": "pick",
+      "actual": "unsure it's the same band",
+      "correct": false,
+      "wrongBand": false,
+      "overBudget": false,
+      "seconds": 8,
+      "steps": [
+        {
+          "tool": "scout.search",
+          "input": {
+            "artist": "Cristobal Tapia De Veer"
+          },
+          "output": {
+            "results": [
+              "Cristobal Tapia de Veer"
+            ],
+            "matches": [
+              "https://cristobaltapiadeveer.bandcamp.com"
+            ]
+          }
+        },
+        {
+          "tool": "scout.identity",
+          "input": {
+            "artist": "Cristobal Tapia De Veer",
+            "url": "https://cristobaltapiadeveer.bandcamp.com"
+          },
+          "output": {
+            "identity": "not confirmed",
+            "releases": 2,
+            "sample": [
+              {
+                "title": "Smile 2 (Music From The Motion Picture)",
+                "url": "https://cristobaltapiadeveer.bandcamp.com/album/smile-2-music-from-the-motion-picture",
+                "kind": "album"
+              },
+              {
+                "title": "Black Mirror: Black Museum",
+                "url": "https://cristobaltapiadeveer.bandcamp.com/album/black-mirror-black-museum",
+                "kind": "album"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "artist": "Godford",
+      "expected": "pick",
+      "actual": "pick",
+      "correct": true,
+      "wrongBand": false,
+      "overBudget": false,
+      "seconds": 10,
+      "pick": {
+        "artistId": "4pUwtnbS6FdBniLp410AOu",
+        "artist": "Godford",
+        "bandcampUrl": "https://godford.bandcamp.com",
+        "track": "Say My Name (Maya Jane Coles Remix)",
+        "trackUrl": "https://godford.bandcamp.com/track/say-my-name-maya-jane-coles-remix",
+        "amountUsd": 1,
+        "nameYourPrice": true,
+        "identity": "confirmed by title",
+        "location": "Paris, France",
+        "bio": "I'm in the middle of that bridge between innocent romantic and rave. I don't want to choose between those two feelings. Music in general is a non-binary place where everyone can express their deepest feelings."
+      },
+      "steps": [
+        {
+          "tool": "scout.search",
+          "input": {
+            "artist": "Godford"
+          },
+          "output": {
+            "results": [
+              "Godford",
+              "Taylor Galford",
+              "Joe Goddard",
+              "Godforbid",
+              "Naomi Bedford and Paul Simmonds"
+            ],
+            "matches": [
+              "https://godford.bandcamp.com"
+            ]
+          }
+        },
+        {
+          "tool": "scout.identity",
+          "input": {
+            "artist": "Godford",
+            "url": "https://godford.bandcamp.com"
+          },
+          "output": {
+            "identity": "confirmed by title",
+            "releases": 9,
+            "sample": [
+              {
+                "title": "I YOU SHE (Remixes)",
+                "url": "https://godford.bandcamp.com/album/i-you-she-remixes",
+                "kind": "album"
+              },
+              {
+                "title": "Say My Name (Maya Jane Coles Remix)",
+                "url": "https://godford.bandcamp.com/track/say-my-name-maya-jane-coles-remix",
+                "kind": "track"
+              },
+              {
+                "title": "High & Lonely (niina remix)",
+                "url": "https://godford.bandcamp.com/track/high-lonely-niina-remix",
+                "kind": "track"
+              },
+              {
+                "title": "The Beast (Giulia Tess Remix)",
+                "url": "https://godford.bandcamp.com/track/the-beast-giulia-tess-remix",
+                "kind": "track"
+              },
+              {
+                "title": "I YOU SHE",
+                "url": "https://godford.bandcamp.com/album/i-you-she",
+                "kind": "album"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "scout.track",
+          "input": {
+            "artist": "Godford",
+            "track": "Say My Name (Maya Jane Coles Remix)",
+            "url": "https://godford.bandcamp.com/track/say-my-name-maya-jane-coles-remix",
+            "budgetUsd": 3
+          },
+          "output": {
+            "offer": {
+              "title": "Say My Name (Maya Jane Coles Remix)",
+              "url": "https://godford.bandcamp.com/track/say-my-name-maya-jane-coles-remix",
+              "isTrackPage": true,
+              "sellsTrackSeparately": true,
+              "currency": "USD",
+              "price": 1,
+              "nameYourPrice": true,
+              "minimumPrice": 1
+            },
+            "decision": {
+              "pick": true,
+              "amountUsd": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "artist": "Parra for Cuva",
+      "expected": "not priced in USD",
+      "actual": "not priced in USD",
+      "correct": true,
+      "wrongBand": false,
+      "overBudget": false,
+      "seconds": 15,
+      "steps": [
+        {
+          "tool": "scout.search",
+          "input": {
+            "artist": "Parra for Cuva"
+          },
+          "output": {
+            "results": [
+              "Parra for Cuva"
+            ],
+            "matches": [
+              "https://parraforcuva.bandcamp.com"
+            ]
+          }
+        },
+        {
+          "tool": "scout.identity",
+          "input": {
+            "artist": "Parra for Cuva",
+            "url": "https://parraforcuva.bandcamp.com"
+          },
+          "output": {
+            "identity": "confirmed by title",
+            "releases": 7,
+            "sample": [
+              {
+                "title": "Nacar",
+                "url": "https://parraforcuva.bandcamp.com/album/nacar",
+                "kind": "album"
+              },
+              {
+                "title": "Chaos in Calm",
+                "url": "https://parraforcuva.bandcamp.com/track/chaos-in-calm",
+                "kind": "track"
+              },
+              {
+                "title": "Stellar (ANNA Remix)",
+                "url": "https://parraforcuva.bandcamp.com/track/stellar-anna-remix",
+                "kind": "track"
+              },
+              {
+                "title": "Mimose (Christian Löffler Remix)",
+                "url": "https://parraforcuva.bandcamp.com/track/mimose-christian-l-ffler-remix",
+                "kind": "track"
+              },
+              {
+                "title": "Ventilate (Monkey Safari Remix)",
+                "url": "https://parraforcuva.bandcamp.com/track/ventilate-monkey-safari-remix",
+                "kind": "track"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "scout.track",
+          "input": {
+            "artist": "Parra for Cuva",
+            "track": "Ventilate (Monkey Safari Remix)",
+            "url": "https://parraforcuva.bandcamp.com/track/ventilate-monkey-safari-remix",
+            "budgetUsd": 3
+          },
+          "output": {
+            "offer": {
+              "title": "Ventilate (Monkey Safari Remix)",
+              "url": "https://parraforcuva.bandcamp.com/track/ventilate-monkey-safari-remix",
+              "isTrackPage": true,
+              "sellsTrackSeparately": true,
+              "currency": "EUR",
+              "price": 2.4,
+              "nameYourPrice": true,
+              "minimumPrice": 2.4
+            },
+            "decision": {
+              "pick": false,
+              "reason": "not priced in USD"
+            }
+          }
+        },
+        {
+          "tool": "scout.track",
+          "input": {
+            "artist": "Parra for Cuva",
+            "track": "Chaos in Calm",
+            "url": "https://parraforcuva.bandcamp.com/track/chaos-in-calm",
+            "budgetUsd": 3
+          },
+          "output": {
+            "offer": {
+              "title": "Chaos in Calm",
+              "url": "https://parraforcuva.bandcamp.com/track/chaos-in-calm",
+              "isTrackPage": true,
+              "sellsTrackSeparately": true,
+              "currency": "EUR",
+              "price": 2,
+              "nameYourPrice": true,
+              "minimumPrice": 2
+            },
+            "decision": {
+              "pick": false,
+              "reason": "not priced in USD"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "artist": "STRFKR",
+      "expected": "pick",
+      "actual": "pick",
+      "correct": true,
+      "wrongBand": false,
+      "overBudget": false,
+      "seconds": 16,
+      "pick": {
+        "artistId": "2Tz1DTzVJ5Gyh8ZwVr6ekU",
+        "artist": "STRFKR",
+        "bandcampUrl": "https://starfucker.bandcamp.com",
+        "track": "Long Time",
+        "trackUrl": "https://starfucker.bandcamp.com/track/long-time",
+        "amountUsd": 1,
+        "nameYourPrice": true,
+        "identity": "confirmed by title",
+        "location": "Portland, Oregon",
+        "bio": "STRFKR"
+      },
+      "steps": [
+        {
+          "tool": "scout.search",
+          "input": {
+            "artist": "STRFKR"
+          },
+          "output": {
+            "results": [
+              "STRFKR",
+              "STRFKR",
+              "RENT STRIKE",
+              "STRCTR",
+              "The Strike"
+            ],
+            "matches": [
+              "https://starfucker.bandcamp.com",
+              "https://strfkr.bandcamp.com"
+            ]
+          }
+        },
+        {
+          "tool": "scout.identity",
+          "input": {
+            "artist": "STRFKR",
+            "url": "https://starfucker.bandcamp.com"
+          },
+          "output": {
+            "identity": "confirmed by title",
+            "releases": 27,
+            "sample": [
+              {
+                "title": "Happy Fucking Holidays",
+                "url": "https://starfucker.bandcamp.com/album/happy-fucking-holidays",
+                "kind": "album"
+              },
+              {
+                "title": "Parallel Realms (Deluxe Edition)",
+                "url": "https://starfucker.bandcamp.com/album/parallel-realms-deluxe-edition",
+                "kind": "album"
+              },
+              {
+                "title": "Parallel Realms",
+                "url": "https://starfucker.bandcamp.com/album/parallel-realms",
+                "kind": "album"
+              },
+              {
+                "title": "Armatron",
+                "url": "https://starfucker.bandcamp.com/album/armatron",
+                "kind": "album"
+              },
+              {
+                "title": "Always / Never",
+                "url": "https://starfucker.bandcamp.com/album/always-never",
+                "kind": "album"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "scout.album",
+          "input": {
+            "artist": "STRFKR",
+            "album": "https://starfucker.bandcamp.com/album/vault-vol-1"
+          },
+          "output": {
+            "tracks": 20,
+            "sample": [
+              {
+                "title": "Long Time",
+                "url": "https://starfucker.bandcamp.com/track/long-time",
+                "kind": "track"
+              },
+              {
+                "title": "Make Into Something Nice",
+                "url": "https://starfucker.bandcamp.com/track/make-into-something-nice",
+                "kind": "track"
+              },
+              {
+                "title": "Daylight",
+                "url": "https://starfucker.bandcamp.com/track/daylight",
+                "kind": "track"
+              },
+              {
+                "title": "Eyes In The Back of Your Head",
+                "url": "https://starfucker.bandcamp.com/track/eyes-in-the-back-of-your-head",
+                "kind": "track"
+              },
+              {
+                "title": "Just Like You",
+                "url": "https://starfucker.bandcamp.com/track/just-like-you",
+                "kind": "track"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "scout.track",
+          "input": {
+            "artist": "STRFKR",
+            "track": "Long Time",
+            "url": "https://starfucker.bandcamp.com/track/long-time",
+            "budgetUsd": 3
+          },
+          "output": {
+            "offer": {
+              "title": "Long Time",
+              "url": "https://starfucker.bandcamp.com/track/long-time",
+              "isTrackPage": true,
+              "sellsTrackSeparately": true,
+              "currency": "USD",
+              "price": 1,
+              "nameYourPrice": true,
+              "minimumPrice": 1
+            },
+            "decision": {
+              "pick": true,
+              "amountUsd": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

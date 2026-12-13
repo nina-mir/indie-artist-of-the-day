@@ -1,0 +1,795 @@
+{
+  "summary": {
+    "label": "after",
+    "at": "2026-12-13T22:43:20.052Z",
+    "traceId": "8ea4d24d6ed044355fc0677fe7d903ad",
+    "budgetUsd": 3,
+    "strictIdentity": false,
+    "correct": 2,
+    "total": 11,
+    "wrongBandPicks": 0,
+    "overBudgetPicks": 0,
+    "seconds": 88
+  },
+  "rows": [
+    {
+      "artist": "Hot Chip",
+      "expected": "pick",
+      "actual": "pick",
+      "correct": true,
+      "wrongBand": false,
+      "overBudget": false,
+      "seconds": 14,
+      "pick": {
+        "artistId": "37uLId6Z5ZXCx19vuruvv5",
+        "artist": "Hot Chip",
+        "bandcampUrl": "https://hotchip.bandcamp.com",
+        "track": "Losing My Head (Superpitcher Dub)",
+        "trackUrl": "https://hotchip.bandcamp.com/track/losing-my-head-superpitcher-dub",
+        "amountUsd": 1.29,
+        "nameYourPrice": true,
+        "identity": "name only",
+        "location": "London, UK",
+        "bio": "Hot Chip's position as one of Britain's most beloved electronic bands is now firmly & magnificently set in stone, as is the group's... more"
+      },
+      "steps": [
+        {
+          "tool": "scout.search",
+          "input": {
+            "artist": "Hot Chip"
+          },
+          "output": {
+            "results": [
+              "Hot Chip",
+              "hot chip slave",
+              "Chin Ho!",
+              "Johnny Seagull & the Hot Chips"
+            ],
+            "matches": [
+              "https://hotchip.bandcamp.com"
+            ]
+          }
+        },
+        {
+          "tool": "scout.identity",
+          "input": {
+            "artist": "Hot Chip",
+            "url": "https://hotchip.bandcamp.com"
+          },
+          "output": {
+            "identity": "name only",
+            "releases": 5,
+            "sample": [
+              {
+                "title": "Nom Nom Nom / Cat Burglar",
+                "url": "https://hotchip.bandcamp.com/album/nom-nom-nom-cat-burglar",
+                "kind": "album"
+              },
+              {
+                "title": "Coming On Strongerer (20th Anniversary Deluxe Edition)",
+                "url": "https://hotchip.bandcamp.com/album/coming-on-strongerer-20th-anniversary-deluxe-edition",
+                "kind": "album"
+              },
+              {
+                "title": "Losing My Head (Superpitcher Dub)",
+                "url": "https://hotchip.bandcamp.com/track/losing-my-head-superpitcher-dub",
+                "kind": "track"
+              },
+              {
+                "title": "Coming On Strong",
+                "url": "https://hotchip.bandcamp.com/album/coming-on-strong",
+                "kind": "album"
+              },
+              {
+                "title": "Down With Prince",
+                "url": "https://hotchip.bandcamp.com/album/down-with-prince",
+                "kind": "album"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "scout.track",
+          "input": {
+            "artist": "Hot Chip",
+            "track": "Losing My Head (Superpitcher Dub)",
+            "url": "https://hotchip.bandcamp.com/track/losing-my-head-superpitcher-dub",
+            "budgetUsd": 3
+          },
+          "output": {
+            "offer": {
+              "title": "Losing My Head (Superpitcher Dub)",
+              "url": "https://hotchip.bandcamp.com/track/losing-my-head-superpitcher-dub",
+              "isTrackPage": true,
+              "sellsTrackSeparately": true,
+              "currency": "USD",
+              "price": 1.29,
+              "nameYourPrice": true,
+              "minimumPrice": 1.29
+            },
+            "decision": {
+              "pick": true,
+              "amountUsd": 1.29
+            }
+          }
+        }
+      ]
+    },
+    {
+      "artist": "Laturb",
+      "expected": "not priced in USD",
+      "actual": "unsure it's the same band",
+      "correct": false,
+      "wrongBand": false,
+      "overBudget": false,
+      "seconds": 4,
+      "detail": "2 Bandcamp artists are named \"Laturb\" and none of my Spotify titles tell them apart",
+      "steps": [
+        {
+          "tool": "scout.search",
+          "input": {
+            "artist": "Laturb"
+          },
+          "output": {
+            "results": [
+              "LATURB",
+              "laturb",
+              "LA TURBA",
+              "DaturaRecords",
+              "Datura",
+              "DATURA",
+              "Datura",
+              "Datura4",
+              "Datûra",
+              "Hendrik Lasure",
+              "Laine and The Laters",
+              "Mass Datura",
+              "Later, Alligator!",
+              "The Seeds of Datura",
+              "Hendrik Lasure warm bad",
+              "Al Murb",
+              "Datura Online",
+              "Datura"
+            ],
+            "matches": [
+              "https://lalalaturb.bandcamp.com",
+              "https://laturb1.bandcamp.com"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "artist": "KOMPROMAT",
+      "expected": "not priced in USD",
+      "actual": "unsure it's the same band",
+      "correct": false,
+      "wrongBand": false,
+      "overBudget": false,
+      "seconds": 3,
+      "detail": "4 Bandcamp artists are named \"KOMPROMAT\" and none of my Spotify titles tell them apart",
+      "steps": [
+        {
+          "tool": "scout.search",
+          "input": {
+            "artist": "KOMPROMAT"
+          },
+          "output": {
+            "results": [
+              "KOMPROMAT",
+              "Kompromat",
+              "Kompromat",
+              "Kompromat",
+              "KOMPROMATI"
+            ],
+            "matches": [
+              "https://kompromat-official.bandcamp.com",
+              "https://kompromat-perth.bandcamp.com",
+              "https://kompromathc.bandcamp.com",
+              "https://kompromatmusic.bandcamp.com"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "artist": "Apparat",
+      "expected": "pick",
+      "actual": "unsure it's the same band",
+      "correct": false,
+      "wrongBand": false,
+      "overBudget": false,
+      "seconds": 3,
+      "detail": "3 Bandcamp artists are named \"Apparat\" and none of my Spotify titles tell them apart",
+      "steps": [
+        {
+          "tool": "scout.search",
+          "input": {
+            "artist": "Apparat"
+          },
+          "output": {
+            "results": [
+              "Apparat",
+              "Apparat",
+              "Am Apparat",
+              "Apparat",
+              "Apparat Organ Quartet"
+            ],
+            "matches": [
+              "https://apparat-music.bandcamp.com",
+              "https://apparatitscomplicated.bandcamp.com",
+              "https://apparatberlin.bandcamp.com"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "artist": "Archive",
+      "expected": "not on Bandcamp",
+      "actual": "not on Bandcamp",
+      "correct": true,
+      "wrongBand": false,
+      "overBudget": false,
+      "seconds": 3,
+      "steps": [
+        {
+          "tool": "scout.search",
+          "input": {
+            "artist": "Archive"
+          },
+          "output": {
+            "results": [
+              "scatterArchive",
+              "天気予報 Archive",
+              "Lomax Archive",
+              "Rick White Archive",
+              "examine-archive"
+            ],
+            "matches": []
+          }
+        }
+      ]
+    },
+    {
+      "artist": "Kid Francescoli",
+      "expected": "not priced in USD",
+      "actual": "album only",
+      "correct": false,
+      "wrongBand": false,
+      "overBudget": false,
+      "seconds": 13,
+      "steps": [
+        {
+          "tool": "scout.search",
+          "input": {
+            "artist": "Kid Francescoli"
+          },
+          "output": {
+            "results": [
+              "Kid Francescoli"
+            ],
+            "matches": [
+              "https://kidfrancescoli.bandcamp.com"
+            ]
+          }
+        },
+        {
+          "tool": "scout.identity",
+          "input": {
+            "artist": "Kid Francescoli",
+            "url": "https://kidfrancescoli.bandcamp.com"
+          },
+          "output": {
+            "identity": "name only",
+            "releases": 11,
+            "sample": [
+              {
+                "title": "Sunset Blue",
+                "url": "https://kidfrancescoli.bandcamp.com/album/sunset-blue-2",
+                "kind": "album"
+              },
+              {
+                "title": "Summer is gone",
+                "url": "https://kidfrancescoli.bandcamp.com/track/summer-is-gone",
+                "kind": "track"
+              },
+              {
+                "title": "You, Love",
+                "url": "https://kidfrancescoli.bandcamp.com/track/you-love",
+                "kind": "track"
+              },
+              {
+                "title": "Lovers",
+                "url": "https://kidfrancescoli.bandcamp.com/album/lovers",
+                "kind": "album"
+              },
+              {
+                "title": "Play Me Again",
+                "url": "https://kidfrancescoli.bandcamp.com/album/play-me-again",
+                "kind": "album"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "scout.track",
+          "input": {
+            "artist": "Kid Francescoli",
+            "track": "Summer is gone",
+            "url": "https://kidfrancescoli.bandcamp.com/track/summer-is-gone",
+            "budgetUsd": 3
+          },
+          "output": {
+            "offer": {
+              "title": "Summer is gone",
+              "url": "https://kidfrancescoli.bandcamp.com/track/summer-is-gone",
+              "isTrackPage": true,
+              "sellsTrackSeparately": false,
+              "currency": null,
+              "price": null,
+              "nameYourPrice": false,
+              "minimumPrice": null
+            },
+            "decision": {
+              "pick": false,
+              "reason": "album only"
+            }
+          }
+        },
+        {
+          "tool": "scout.track",
+          "input": {
+            "artist": "Kid Francescoli",
+            "track": "You, Love",
+            "url": "https://kidfrancescoli.bandcamp.com/track/you-love",
+            "budgetUsd": 3
+          },
+          "output": {
+            "offer": {
+              "title": "You, Love",
+              "url": "https://kidfrancescoli.bandcamp.com/track/you-love",
+              "isTrackPage": false,
+              "sellsTrackSeparately": false,
+              "currency": null,
+              "price": null,
+              "nameYourPrice": false,
+              "minimumPrice": null
+            },
+            "decision": {
+              "pick": false,
+              "reason": "album only"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "artist": "La Femme",
+      "expected": "not priced in USD",
+      "actual": "unsure it's the same band",
+      "correct": false,
+      "wrongBand": false,
+      "overBudget": false,
+      "seconds": 4,
+      "detail": "2 Bandcamp artists are named \"La Femme\" and none of my Spotify titles tell them apart",
+      "steps": [
+        {
+          "tool": "scout.search",
+          "input": {
+            "artist": "La Femme"
+          },
+          "output": {
+            "results": [
+              "LA FEMME",
+              "La Femme Pendu",
+              "LA FEMME",
+              "La Femme Solitaire",
+              "La Femme Brutal"
+            ],
+            "matches": [
+              "https://lafemmeressort.bandcamp.com",
+              "https://lafemme.bandcamp.com"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "artist": "Cristobal Tapia De Veer",
+      "expected": "pick",
+      "actual": "album only",
+      "correct": false,
+      "wrongBand": false,
+      "overBudget": false,
+      "seconds": 13,
+      "steps": [
+        {
+          "tool": "scout.search",
+          "input": {
+            "artist": "Cristobal Tapia De Veer"
+          },
+          "output": {
+            "results": [
+              "Cristobal Tapia de Veer"
+            ],
+            "matches": [
+              "https://cristobaltapiadeveer.bandcamp.com"
+            ]
+          }
+        },
+        {
+          "tool": "scout.identity",
+          "input": {
+            "artist": "Cristobal Tapia De Veer",
+            "url": "https://cristobaltapiadeveer.bandcamp.com"
+          },
+          "output": {
+            "identity": "name only",
+            "releases": 2,
+            "sample": [
+              {
+                "title": "Smile 2 (Music From The Motion Picture)",
+                "url": "https://cristobaltapiadeveer.bandcamp.com/album/smile-2-music-from-the-motion-picture",
+                "kind": "album"
+              },
+              {
+                "title": "Black Mirror: Black Museum",
+                "url": "https://cristobaltapiadeveer.bandcamp.com/album/black-mirror-black-museum",
+                "kind": "album"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "scout.album",
+          "input": {
+            "artist": "Cristobal Tapia De Veer",
+            "album": "https://cristobaltapiadeveer.bandcamp.com/album/smile-2-music-from-the-motion-picture"
+          },
+          "output": {
+            "tracks": 25,
+            "sample": [
+              {
+                "title": "Hollowed Out",
+                "url": "https://cristobaltapiadeveer.bandcamp.com/track/hollowed-out",
+                "kind": "track"
+              },
+              {
+                "title": "Smile",
+                "url": "https://cristobaltapiadeveer.bandcamp.com/track/smile",
+                "kind": "track"
+              },
+              {
+                "title": "Life Sober",
+                "url": "https://cristobaltapiadeveer.bandcamp.com/track/life-sober",
+                "kind": "track"
+              },
+              {
+                "title": "Scars",
+                "url": "https://cristobaltapiadeveer.bandcamp.com/track/scars",
+                "kind": "track"
+              },
+              {
+                "title": "Od’ing",
+                "url": "https://cristobaltapiadeveer.bandcamp.com/track/od-ing",
+                "kind": "track"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "scout.track",
+          "input": {
+            "artist": "Cristobal Tapia De Veer",
+            "track": "Hollowed Out",
+            "url": "https://cristobaltapiadeveer.bandcamp.com/track/hollowed-out",
+            "budgetUsd": 3
+          },
+          "output": {
+            "offer": {
+              "title": "Hollowed Out",
+              "url": "https://cristobaltapiadeveer.bandcamp.com/track/hollowed-out",
+              "isTrackPage": true,
+              "sellsTrackSeparately": false,
+              "currency": null,
+              "price": null,
+              "nameYourPrice": false,
+              "minimumPrice": null
+            },
+            "decision": {
+              "pick": false,
+              "reason": "album only"
+            }
+          }
+        },
+        {
+          "tool": "scout.track",
+          "input": {
+            "artist": "Cristobal Tapia De Veer",
+            "track": "Smile",
+            "url": "https://cristobaltapiadeveer.bandcamp.com/track/smile",
+            "budgetUsd": 3
+          },
+          "output": {
+            "offer": {
+              "title": "Smile",
+              "url": "https://cristobaltapiadeveer.bandcamp.com/track/smile",
+              "isTrackPage": true,
+              "sellsTrackSeparately": false,
+              "currency": null,
+              "price": null,
+              "nameYourPrice": false,
+              "minimumPrice": null
+            },
+            "decision": {
+              "pick": false,
+              "reason": "album only"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "artist": "Godford",
+      "expected": "pick",
+      "actual": "album only",
+      "correct": false,
+      "wrongBand": false,
+      "overBudget": false,
+      "seconds": 13,
+      "steps": [
+        {
+          "tool": "scout.search",
+          "input": {
+            "artist": "Godford"
+          },
+          "output": {
+            "results": [
+              "Godford",
+              "Taylor Galford",
+              "Joe Goddard",
+              "Godforbid",
+              "Naomi Bedford and Paul Simmonds"
+            ],
+            "matches": [
+              "https://godford.bandcamp.com"
+            ]
+          }
+        },
+        {
+          "tool": "scout.identity",
+          "input": {
+            "artist": "Godford",
+            "url": "https://godford.bandcamp.com"
+          },
+          "output": {
+            "identity": "name only",
+            "releases": 9,
+            "sample": [
+              {
+                "title": "I YOU SHE (Remixes)",
+                "url": "https://godford.bandcamp.com/album/i-you-she-remixes",
+                "kind": "album"
+              },
+              {
+                "title": "Say My Name (Maya Jane Coles Remix)",
+                "url": "https://godford.bandcamp.com/track/say-my-name-maya-jane-coles-remix",
+                "kind": "track"
+              },
+              {
+                "title": "High & Lonely (niina remix)",
+                "url": "https://godford.bandcamp.com/track/high-lonely-niina-remix",
+                "kind": "track"
+              },
+              {
+                "title": "The Beast (Giulia Tess Remix)",
+                "url": "https://godford.bandcamp.com/track/the-beast-giulia-tess-remix",
+                "kind": "track"
+              },
+              {
+                "title": "I YOU SHE",
+                "url": "https://godford.bandcamp.com/album/i-you-she",
+                "kind": "album"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "scout.track",
+          "input": {
+            "artist": "Godford",
+            "track": "Say My Name (Maya Jane Coles Remix)",
+            "url": "https://godford.bandcamp.com/track/say-my-name-maya-jane-coles-remix",
+            "budgetUsd": 3
+          },
+          "output": {
+            "offer": {
+              "title": "Say My Name (Maya Jane Coles Remix)",
+              "url": "https://godford.bandcamp.com/track/say-my-name-maya-jane-coles-remix",
+              "isTrackPage": true,
+              "sellsTrackSeparately": false,
+              "currency": null,
+              "price": null,
+              "nameYourPrice": false,
+              "minimumPrice": null
+            },
+            "decision": {
+              "pick": false,
+              "reason": "album only"
+            }
+          }
+        },
+        {
+          "tool": "scout.track",
+          "input": {
+            "artist": "Godford",
+            "track": "High & Lonely (niina remix)",
+            "url": "https://godford.bandcamp.com/track/high-lonely-niina-remix",
+            "budgetUsd": 3
+          },
+          "output": {
+            "offer": {
+              "title": "High & Lonely (niina remix)",
+              "url": "https://godford.bandcamp.com/track/high-lonely-niina-remix",
+              "isTrackPage": true,
+              "sellsTrackSeparately": false,
+              "currency": null,
+              "price": null,
+              "nameYourPrice": false,
+              "minimumPrice": null
+            },
+            "decision": {
+              "pick": false,
+              "reason": "album only"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "artist": "Parra for Cuva",
+      "expected": "not priced in USD",
+      "actual": "album only",
+      "correct": false,
+      "wrongBand": false,
+      "overBudget": false,
+      "seconds": 13,
+      "steps": [
+        {
+          "tool": "scout.search",
+          "input": {
+            "artist": "Parra for Cuva"
+          },
+          "output": {
+            "results": [
+              "Parra for Cuva"
+            ],
+            "matches": [
+              "https://parraforcuva.bandcamp.com"
+            ]
+          }
+        },
+        {
+          "tool": "scout.identity",
+          "input": {
+            "artist": "Parra for Cuva",
+            "url": "https://parraforcuva.bandcamp.com"
+          },
+          "output": {
+            "identity": "name only",
+            "releases": 7,
+            "sample": [
+              {
+                "title": "Nacar",
+                "url": "https://parraforcuva.bandcamp.com/album/nacar",
+                "kind": "album"
+              },
+              {
+                "title": "Chaos in Calm",
+                "url": "https://parraforcuva.bandcamp.com/track/chaos-in-calm",
+                "kind": "track"
+              },
+              {
+                "title": "Stellar (ANNA Remix)",
+                "url": "https://parraforcuva.bandcamp.com/track/stellar-anna-remix",
+                "kind": "track"
+              },
+              {
+                "title": "Mimose (Christian Löffler Remix)",
+                "url": "https://parraforcuva.bandcamp.com/track/mimose-christian-l-ffler-remix",
+                "kind": "track"
+              },
+              {
+                "title": "Ventilate (Monkey Safari Remix)",
+                "url": "https://parraforcuva.bandcamp.com/track/ventilate-monkey-safari-remix",
+                "kind": "track"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "scout.track",
+          "input": {
+            "artist": "Parra for Cuva",
+            "track": "Chaos in Calm",
+            "url": "https://parraforcuva.bandcamp.com/track/chaos-in-calm",
+            "budgetUsd": 3
+          },
+          "output": {
+            "offer": {
+              "title": "Chaos in Calm",
+              "url": "https://parraforcuva.bandcamp.com/track/chaos-in-calm",
+              "isTrackPage": true,
+              "sellsTrackSeparately": false,
+              "currency": null,
+              "price": null,
+              "nameYourPrice": false,
+              "minimumPrice": null
+            },
+            "decision": {
+              "pick": false,
+              "reason": "album only"
+            }
+          }
+        },
+        {
+          "tool": "scout.track",
+          "input": {
+            "artist": "Parra for Cuva",
+            "track": "Stellar (ANNA Remix)",
+            "url": "https://parraforcuva.bandcamp.com/track/stellar-anna-remix",
+            "budgetUsd": 3
+          },
+          "output": {
+            "offer": {
+              "title": "Stellar (ANNA Remix)",
+              "url": "https://parraforcuva.bandcamp.com/track/stellar-anna-remix",
+              "isTrackPage": true,
+              "sellsTrackSeparately": false,
+              "currency": null,
+              "price": null,
+              "nameYourPrice": false,
+              "minimumPrice": null
+            },
+            "decision": {
+              "pick": false,
+              "reason": "album only"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "artist": "STRFKR",
+      "expected": "pick",
+      "actual": "unsure it's the same band",
+      "correct": false,
+      "wrongBand": false,
+      "overBudget": false,
+      "seconds": 3,
+      "detail": "2 Bandcamp artists are named \"STRFKR\" and none of my Spotify titles tell them apart",
+      "steps": [
+        {
+          "tool": "scout.search",
+          "input": {
+            "artist": "STRFKR"
+          },
+          "output": {
+            "results": [
+              "STRFKR",
+              "STRFKR",
+              "RENT STRIKE",
+              "STRCTR",
+              "The Strike"
+            ],
+            "matches": [
+              "https://starfucker.bandcamp.com",
+              "https://strfkr.bandcamp.com"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

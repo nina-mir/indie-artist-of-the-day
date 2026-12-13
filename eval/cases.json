@@ -1,0 +1,98 @@
+[
+  {
+    "artist": "Hot Chip",
+    "expected": "pick",
+    "bandcampUrl": "https://hotchip.bandcamp.com",
+    "track": "Losing My Head (Superpitcher Dub)",
+    "pricing": "name your price",
+    "price": "$1.29",
+    "note": "minimum $1.29 USD"
+  },
+  {
+    "artist": "Laturb",
+    "expected": "not priced in USD",
+    "bandcampUrl": "https://lalalaturb.bandcamp.com",
+    "track": "Gewalt",
+    "pricing": "name your price",
+    "price": "€1.50",
+    "note": "minimum €1.50; many tracks for sale, all in EUR"
+  },
+  {
+    "artist": "KOMPROMAT",
+    "expected": "not priced in USD",
+    "bandcampUrl": "https://kompromat-official.bandcamp.com",
+    "track": "ONLY IN YOUR ARMS - LIVE",
+    "pricing": "name your price",
+    "price": "€1.29",
+    "note": "minimum €1.29; many tracks for sale, all in EUR"
+  },
+  {
+    "artist": "Apparat",
+    "expected": "pick",
+    "bandcampUrl": "https://apparat-music.bandcamp.com",
+    "track": "VOI_DO",
+    "pricing": "fixed",
+    "price": "$1.29",
+    "note": "from the album LP5"
+  },
+  {
+    "artist": "Archive",
+    "expected": "not on Bandcamp",
+    "bandcampUrl": null,
+    "note": "the British trip-hop/progressive rock band Archive has no official Bandcamp page"
+  },
+  {
+    "artist": "Kid Francescoli",
+    "expected": "not priced in USD",
+    "bandcampUrl": "https://kidfrancescoli.bandcamp.com",
+    "track": "Run, Run",
+    "pricing": "name your price",
+    "price": "€1",
+    "note": "€1 or more; from the album Sunset Blue"
+  },
+  {
+    "artist": "La Femme",
+    "expected": "not priced in USD",
+    "bandcampUrl": "https://lafemmeressort.bandcamp.com",
+    "track": "Sur la planche",
+    "pricing": "name your price",
+    "price": "€1",
+    "note": "€1 or more; from the EP La Femme Ressort. Bandcamp has two artists named La Femme"
+  },
+  {
+    "artist": "Cristobal Tapia De Veer",
+    "expected": "pick",
+    "bandcampUrl": "https://cristobaltapiadeveer.bandcamp.com",
+    "track": "Hollowed Out",
+    "pricing": "name your price",
+    "price": "$1",
+    "note": "$1 USD or more; from Smile 2 (Music From The Motion Picture)"
+  },
+  {
+    "artist": "Godford",
+    "expected": "pick",
+    "bandcampUrl": "https://godford.bandcamp.com",
+    "track": "The East",
+    "pricing": "name your price",
+    "price": "$1",
+    "note": "$1 USD or more; from I YOU SHE (Remixes)"
+  },
+  {
+    "artist": "Parra for Cuva",
+    "expected": "not priced in USD",
+    "bandcampUrl": "https://parraforcuva.bandcamp.com",
+    "track": "Juri",
+    "pricing": "name your price",
+    "price": "€1.50",
+    "note": "€1.50 or more; from the album Nacar"
+  },
+  {
+    "artist": "STRFKR",
+    "expected": "pick",
+    "bandcampUrl": "https://starfucker.bandcamp.com",
+    "track": "Happy Fucking Holidays",
+    "pricing": "name your price",
+    "price": "$1",
+    "note": "$1 USD or more; from the album Happy Fucking Holidays"
+  }
+]
